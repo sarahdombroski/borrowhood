@@ -1,0 +1,60 @@
+"use client";
+import { useEffect, useState } from "react";
+import { savePushSubscription } from "../actions";
+
+function urlBase64ToUint8Array(base64: string) {
+  const padding = "=".repeat((4 - (base64.length % 4)) % 4);
+  const b64 = (base64 + padding).replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+}
+
+type State = "loading" | "unsupported" | "needs-install" | "denied" | "off" | "on";
+
+export function EnableNotifications() {
+  const [state, setState] = useState<State>("loading");
+
+  useEffect(() => {
+    (async () => {
+      const standalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        (navigator as any).standalone === true;
+      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+
+      // On iOS, PushManager only exists in the installed home screen app
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        return setState(isIOS && !standalone ? "needs-install" : "unsupported");
+      }
+      if (Notification.permission === "denied") return setState("denied");
+
+      const reg = await navigator.serviceWorker.ready;
+      const existing = await reg.pushManager.getSubscription();
+      setState(existing && Notification.permission === "granted" ? "on" : "off");
+    })();
+  }, []);
+
+  async function enable() {
+    // Must run directly from the click, so no awaits before requestPermission
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") return setState(permission === "denied" ? "denied" : "off");
+
+    const reg = await navigator.serviceWorker.ready;
+    const sub =
+      (await reg.pushManager.getSubscription()) ??
+      (await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!),
+      }));
+
+    await savePushSubscription(sub.toJSON());
+    setState("on");
+  }
+
+  if (state === "loading") return null;
+  if (state === "unsupported") return <p>Notifications aren&apos;t supported in this browser.</p>;
+  if (state === "needs-install")
+    return <p>To get notifications on iPhone, add Borrowhood to your Home Screen and open it from there.</p>;
+  if (state === "denied")
+    return <p>Notifications are blocked. Turn them on in your device&apos;s settings for this app.</p>;
+  if (state === "on") return <p>Notifications are on for this device.</p>;
+  return <button onClick={enable}>Enable notifications</button>;
+}

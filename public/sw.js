@@ -1,4 +1,4 @@
-const CACHE = "bh-shell-v3";
+const CACHE = "bh-shell-v4";
 const PRECACHE = ["offline.html", "/192bhicon.png", "/512bhicon.png"];
 
 self.addEventListener("install", (e) => {
@@ -40,4 +40,39 @@ self.addEventListener("fetch", (e) => {
     );
   }
   // Everything else (including /api/*) goes straight to the network, uncached
+});
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(data.title || "Borrowhood", {
+      body: data.body,
+      icon: "/192bhicon.png",
+      tag: data.tag, // same tag replaces an older notification instead of stacking
+      data: { url: data.url || "/reservations" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url || "/", self.location.origin).href;
+
+  event.waitUntil(
+    (async () => {
+      const wins = await clients.matchAll({ type: "window", includeUncontrolled: true });
+      if (wins.length > 0) {
+        await wins[0].focus();
+        if ("navigate" in wins[0]) return wins[0].navigate(url);
+        return;
+      }
+      return clients.openWindow(url);
+    })()
+  );
 });

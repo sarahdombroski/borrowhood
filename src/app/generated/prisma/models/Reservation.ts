@@ -272,6 +272,7 @@ export type ReservationWhereInput = {
   borrower?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   preemptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   notifications?: Prisma.NotificationListRelationFilter
+  notificationJobs?: Prisma.NotificationJobsListRelationFilter
 }
 
 export type ReservationOrderByWithRelationInput = {
@@ -290,6 +291,7 @@ export type ReservationOrderByWithRelationInput = {
   borrower?: Prisma.UserOrderByWithRelationInput
   preemptedBy?: Prisma.UserOrderByWithRelationInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  notificationJobs?: Prisma.NotificationJobsOrderByRelationAggregateInput
 }
 
 export type ReservationWhereUniqueInput = Prisma.AtLeast<{
@@ -311,6 +313,7 @@ export type ReservationWhereUniqueInput = Prisma.AtLeast<{
   borrower?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   preemptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   notifications?: Prisma.NotificationListRelationFilter
+  notificationJobs?: Prisma.NotificationJobsListRelationFilter
 }, "id">
 
 export type ReservationOrderByWithAggregationInput = {
@@ -361,6 +364,7 @@ export type ReservationCreateInput = {
   borrower: Prisma.UserCreateNestedOneWithoutReservationsInput
   preemptedBy?: Prisma.UserCreateNestedOneWithoutPreemptedReservationsInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationUncheckedCreateInput = {
@@ -376,6 +380,7 @@ export type ReservationUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationUpdateInput = {
@@ -390,6 +395,7 @@ export type ReservationUpdateInput = {
   borrower?: Prisma.UserUpdateOneRequiredWithoutReservationsNestedInput
   preemptedBy?: Prisma.UserUpdateOneWithoutPreemptedReservationsNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateInput = {
@@ -405,6 +411,7 @@ export type ReservationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationCreateManyInput = {
@@ -510,6 +517,11 @@ export type ReservationSumOrderByAggregateInput = {
 export type ReservationNullableScalarRelationFilter = {
   is?: Prisma.ReservationWhereInput | null
   isNot?: Prisma.ReservationWhereInput | null
+}
+
+export type ReservationScalarRelationFilter = {
+  is?: Prisma.ReservationWhereInput
+  isNot?: Prisma.ReservationWhereInput
 }
 
 export type ReservationCreateNestedManyWithoutBorrowerInput = {
@@ -658,6 +670,20 @@ export type ReservationUpdateOneWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ReservationUpdateToOneWithWhereWithoutNotificationsInput, Prisma.ReservationUpdateWithoutNotificationsInput>, Prisma.ReservationUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type ReservationCreateNestedOneWithoutNotificationJobsInput = {
+  create?: Prisma.XOR<Prisma.ReservationCreateWithoutNotificationJobsInput, Prisma.ReservationUncheckedCreateWithoutNotificationJobsInput>
+  connectOrCreate?: Prisma.ReservationCreateOrConnectWithoutNotificationJobsInput
+  connect?: Prisma.ReservationWhereUniqueInput
+}
+
+export type ReservationUpdateOneRequiredWithoutNotificationJobsNestedInput = {
+  create?: Prisma.XOR<Prisma.ReservationCreateWithoutNotificationJobsInput, Prisma.ReservationUncheckedCreateWithoutNotificationJobsInput>
+  connectOrCreate?: Prisma.ReservationCreateOrConnectWithoutNotificationJobsInput
+  upsert?: Prisma.ReservationUpsertWithoutNotificationJobsInput
+  connect?: Prisma.ReservationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReservationUpdateToOneWithWhereWithoutNotificationJobsInput, Prisma.ReservationUpdateWithoutNotificationJobsInput>, Prisma.ReservationUncheckedUpdateWithoutNotificationJobsInput>
+}
+
 export type ReservationCreateWithoutBorrowerInput = {
   startDate: Date | string
   endDate: Date | string
@@ -669,6 +695,7 @@ export type ReservationCreateWithoutBorrowerInput = {
   item: Prisma.ItemCreateNestedOneWithoutReservationsInput
   preemptedBy?: Prisma.UserCreateNestedOneWithoutPreemptedReservationsInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationUncheckedCreateWithoutBorrowerInput = {
@@ -683,6 +710,7 @@ export type ReservationUncheckedCreateWithoutBorrowerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationCreateOrConnectWithoutBorrowerInput = {
@@ -706,6 +734,7 @@ export type ReservationCreateWithoutPreemptedByInput = {
   item: Prisma.ItemCreateNestedOneWithoutReservationsInput
   borrower: Prisma.UserCreateNestedOneWithoutReservationsInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationUncheckedCreateWithoutPreemptedByInput = {
@@ -720,6 +749,7 @@ export type ReservationUncheckedCreateWithoutPreemptedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationCreateOrConnectWithoutPreemptedByInput = {
@@ -792,6 +822,7 @@ export type ReservationCreateWithoutItemInput = {
   borrower: Prisma.UserCreateNestedOneWithoutReservationsInput
   preemptedBy?: Prisma.UserCreateNestedOneWithoutPreemptedReservationsInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationUncheckedCreateWithoutItemInput = {
@@ -806,6 +837,7 @@ export type ReservationUncheckedCreateWithoutItemInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutReservationInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationCreateOrConnectWithoutItemInput = {
@@ -845,6 +877,7 @@ export type ReservationCreateWithoutNotificationsInput = {
   item: Prisma.ItemCreateNestedOneWithoutReservationsInput
   borrower: Prisma.UserCreateNestedOneWithoutReservationsInput
   preemptedBy?: Prisma.UserCreateNestedOneWithoutPreemptedReservationsInput
+  notificationJobs?: Prisma.NotificationJobsCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationUncheckedCreateWithoutNotificationsInput = {
@@ -859,6 +892,7 @@ export type ReservationUncheckedCreateWithoutNotificationsInput = {
   preemptedReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationJobs?: Prisma.NotificationJobsUncheckedCreateNestedManyWithoutReservationInput
 }
 
 export type ReservationCreateOrConnectWithoutNotificationsInput = {
@@ -888,6 +922,7 @@ export type ReservationUpdateWithoutNotificationsInput = {
   item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
   borrower?: Prisma.UserUpdateOneRequiredWithoutReservationsNestedInput
   preemptedBy?: Prisma.UserUpdateOneWithoutPreemptedReservationsNestedInput
+  notificationJobs?: Prisma.NotificationJobsUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateWithoutNotificationsInput = {
@@ -902,6 +937,81 @@ export type ReservationUncheckedUpdateWithoutNotificationsInput = {
   preemptedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationJobs?: Prisma.NotificationJobsUncheckedUpdateManyWithoutReservationNestedInput
+}
+
+export type ReservationCreateWithoutNotificationJobsInput = {
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.Status
+  preemptedAt?: Date | string | null
+  preemptedReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  item: Prisma.ItemCreateNestedOneWithoutReservationsInput
+  borrower: Prisma.UserCreateNestedOneWithoutReservationsInput
+  preemptedBy?: Prisma.UserCreateNestedOneWithoutPreemptedReservationsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutReservationInput
+}
+
+export type ReservationUncheckedCreateWithoutNotificationJobsInput = {
+  id?: number
+  itemId: number
+  borrowerId: string
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.Status
+  preemptedAt?: Date | string | null
+  preemptedById?: string | null
+  preemptedReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutReservationInput
+}
+
+export type ReservationCreateOrConnectWithoutNotificationJobsInput = {
+  where: Prisma.ReservationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReservationCreateWithoutNotificationJobsInput, Prisma.ReservationUncheckedCreateWithoutNotificationJobsInput>
+}
+
+export type ReservationUpsertWithoutNotificationJobsInput = {
+  update: Prisma.XOR<Prisma.ReservationUpdateWithoutNotificationJobsInput, Prisma.ReservationUncheckedUpdateWithoutNotificationJobsInput>
+  create: Prisma.XOR<Prisma.ReservationCreateWithoutNotificationJobsInput, Prisma.ReservationUncheckedCreateWithoutNotificationJobsInput>
+  where?: Prisma.ReservationWhereInput
+}
+
+export type ReservationUpdateToOneWithWhereWithoutNotificationJobsInput = {
+  where?: Prisma.ReservationWhereInput
+  data: Prisma.XOR<Prisma.ReservationUpdateWithoutNotificationJobsInput, Prisma.ReservationUncheckedUpdateWithoutNotificationJobsInput>
+}
+
+export type ReservationUpdateWithoutNotificationJobsInput = {
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  preemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preemptedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
+  borrower?: Prisma.UserUpdateOneRequiredWithoutReservationsNestedInput
+  preemptedBy?: Prisma.UserUpdateOneWithoutPreemptedReservationsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutReservationNestedInput
+}
+
+export type ReservationUncheckedUpdateWithoutNotificationJobsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  itemId?: Prisma.IntFieldUpdateOperationsInput | number
+  borrowerId?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  preemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preemptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preemptedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationCreateManyBorrowerInput = {
@@ -941,6 +1051,7 @@ export type ReservationUpdateWithoutBorrowerInput = {
   item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
   preemptedBy?: Prisma.UserUpdateOneWithoutPreemptedReservationsNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateWithoutBorrowerInput = {
@@ -955,6 +1066,7 @@ export type ReservationUncheckedUpdateWithoutBorrowerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateManyWithoutBorrowerInput = {
@@ -981,6 +1093,7 @@ export type ReservationUpdateWithoutPreemptedByInput = {
   item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
   borrower?: Prisma.UserUpdateOneRequiredWithoutReservationsNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateWithoutPreemptedByInput = {
@@ -995,6 +1108,7 @@ export type ReservationUncheckedUpdateWithoutPreemptedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateManyWithoutPreemptedByInput = {
@@ -1034,6 +1148,7 @@ export type ReservationUpdateWithoutItemInput = {
   borrower?: Prisma.UserUpdateOneRequiredWithoutReservationsNestedInput
   preemptedBy?: Prisma.UserUpdateOneWithoutPreemptedReservationsNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateWithoutItemInput = {
@@ -1048,6 +1163,7 @@ export type ReservationUncheckedUpdateWithoutItemInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutReservationNestedInput
+  notificationJobs?: Prisma.NotificationJobsUncheckedUpdateManyWithoutReservationNestedInput
 }
 
 export type ReservationUncheckedUpdateManyWithoutItemInput = {
@@ -1070,10 +1186,12 @@ export type ReservationUncheckedUpdateManyWithoutItemInput = {
 
 export type ReservationCountOutputType = {
   notifications: number
+  notificationJobs: number
 }
 
 export type ReservationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   notifications?: boolean | ReservationCountOutputTypeCountNotificationsArgs
+  notificationJobs?: boolean | ReservationCountOutputTypeCountNotificationJobsArgs
 }
 
 /**
@@ -1093,6 +1211,13 @@ export type ReservationCountOutputTypeCountNotificationsArgs<ExtArgs extends run
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * ReservationCountOutputType without action
+ */
+export type ReservationCountOutputTypeCountNotificationJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationJobsWhereInput
+}
+
 
 export type ReservationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1110,6 +1235,7 @@ export type ReservationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   borrower?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   preemptedBy?: boolean | Prisma.Reservation$preemptedByArgs<ExtArgs>
   notifications?: boolean | Prisma.Reservation$notificationsArgs<ExtArgs>
+  notificationJobs?: boolean | Prisma.Reservation$notificationJobsArgs<ExtArgs>
   _count?: boolean | Prisma.ReservationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reservation"]>
 
@@ -1167,6 +1293,7 @@ export type ReservationInclude<ExtArgs extends runtime.Types.Extensions.Internal
   borrower?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   preemptedBy?: boolean | Prisma.Reservation$preemptedByArgs<ExtArgs>
   notifications?: boolean | Prisma.Reservation$notificationsArgs<ExtArgs>
+  notificationJobs?: boolean | Prisma.Reservation$notificationJobsArgs<ExtArgs>
   _count?: boolean | Prisma.ReservationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ReservationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1187,6 +1314,7 @@ export type $ReservationPayload<ExtArgs extends runtime.Types.Extensions.Interna
     borrower: Prisma.$UserPayload<ExtArgs>
     preemptedBy: Prisma.$UserPayload<ExtArgs> | null
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    notificationJobs: Prisma.$NotificationJobsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1598,6 +1726,7 @@ export interface Prisma__ReservationClient<T, Null = never, ExtArgs extends runt
   borrower<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   preemptedBy<T extends Prisma.Reservation$preemptedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Reservation$preemptedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notifications<T extends Prisma.Reservation$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Reservation$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificationJobs<T extends Prisma.Reservation$notificationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Reservation$notificationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationJobsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2079,6 +2208,30 @@ export type Reservation$notificationsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Reservation.notificationJobs
+ */
+export type Reservation$notificationJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificationJobs
+   */
+  select?: Prisma.NotificationJobsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificationJobs
+   */
+  omit?: Prisma.NotificationJobsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationJobsInclude<ExtArgs> | null
+  where?: Prisma.NotificationJobsWhereInput
+  orderBy?: Prisma.NotificationJobsOrderByWithRelationInput | Prisma.NotificationJobsOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationJobsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationJobsScalarFieldEnum | Prisma.NotificationJobsScalarFieldEnum[]
 }
 
 /**

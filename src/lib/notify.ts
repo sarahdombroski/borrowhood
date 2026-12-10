@@ -1,5 +1,6 @@
 import { Notification, NotificationType, Prisma } from "@/app/generated/prisma/client";
 import { prisma } from "./prisma";
+import { sendPushToUser } from "./push";
 
 export async function createNotifications(
   tx: Prisma.TransactionClient,
@@ -18,6 +19,13 @@ export async function createNotifications(
 }
 
 export async function notify(notification: Notification): Promise<void> {
+  await sendPushToUser(notification.recipientId, {
+    title: "Borrowhood",
+    body: "You have a new notification.",
+    url: "/reservations",
+    tag: `notification-${notification.id}`
+  });
+  
   await prisma.notification.update({
     where: { id: notification.id },
     data: { status: "SENT", sentAt: new Date() },

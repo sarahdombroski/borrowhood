@@ -91,3 +91,13 @@ export type Verification = Prisma.VerificationModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model Push_Subscriptions
+ * 
+ */
+export type Push_Subscriptions = Prisma.Push_SubscriptionsModel
+/**
+ * Model NotificationJobs
+ * 
+ */
+export type NotificationJobs = Prisma.NotificationJobsModel

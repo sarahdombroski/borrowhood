@@ -60,7 +60,9 @@ export const ModelName = {
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  Push_Subscriptions: 'Push_Subscriptions',
+  NotificationJobs: 'NotificationJobs'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -221,6 +223,28 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const Push_SubscriptionsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  createdAt: 'createdAt'
+} as const
+
+export type Push_SubscriptionsScalarFieldEnum = (typeof Push_SubscriptionsScalarFieldEnum)[keyof typeof Push_SubscriptionsScalarFieldEnum]
+
+
+export const NotificationJobsScalarFieldEnum = {
+  id: 'id',
+  reservationId: 'reservationId',
+  type: 'type',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationJobsScalarFieldEnum = (typeof NotificationJobsScalarFieldEnum)[keyof typeof NotificationJobsScalarFieldEnum]
 
 
 export const SortOrder = {

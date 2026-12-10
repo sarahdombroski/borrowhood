@@ -13,20 +13,21 @@ datasource db {
 }
 
 model User {
-  id                    String         @id
-  email                 String         @unique
-  emailVerified         Boolean        @default(false)
+  id                    String               @id
+  email                 String               @unique
+  emailVerified         Boolean              @default(false)
   image                 String?
   name                  String
-  createdAt             DateTime       @default(now())
-  updatedAt             DateTime       @updatedAt
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
   memberships           Membership[]
   items                 Item[]
-  reservations          Reservation[]  @relation("Borrower")
-  preemptedReservations Reservation[]  @relation("PreemptedBy")
+  reservations          Reservation[]        @relation("Borrower")
+  preemptedReservations Reservation[]        @relation("PreemptedBy")
   sessions              Session[]
   accounts              Account[]
   notifications         Notification[]
+  pushSubscriptions     Push_Subscriptions[]
 
   @@map("user")
 }
@@ -84,21 +85,22 @@ model ItemVisibility {
 }
 
 model Reservation {
-  id              Int            @id @default(autoincrement())
-  itemId          Int
-  item            Item           @relation(fields: [itemId], references: [id])
-  borrowerId      String
-  borrower        User           @relation("Borrower", fields: [borrowerId], references: [id])
-  startDate       DateTime       @db.Timestamptz(3)
-  endDate         DateTime       @db.Timestamptz(3)
-  status          Status         @default(PENDING)
-  preemptedAt     DateTime?
-  preemptedById   String?
-  preemptedBy     User?          @relation("PreemptedBy", fields: [preemptedById], references: [id], onDelete: SetNull)
-  preemptedReason String?
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
-  notifications   Notification[]
+  id               Int                @id @default(autoincrement())
+  itemId           Int
+  item             Item               @relation(fields: [itemId], references: [id])
+  borrowerId       String
+  borrower         User               @relation("Borrower", fields: [borrowerId], references: [id])
+  startDate        DateTime           @db.Timestamptz(3)
+  endDate          DateTime           @db.Timestamptz(3)
+  status           Status             @default(PENDING)
+  preemptedAt      DateTime?
+  preemptedById    String?
+  preemptedBy      User?              @relation("PreemptedBy", fields: [preemptedById], references: [id], onDelete: SetNull)
+  preemptedReason  String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  notifications    Notification[]
+  notificationJobs NotificationJobs[]
 }
 
 model Session {
@@ -165,6 +167,26 @@ model Notification {
   readAt         DateTime?
 
   @@index([status, createdAt])
+}
+
+model Push_Subscriptions {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+}
+
+model NotificationJobs {
+  id            Int              @id @default(autoincrement())
+  reservationId Int
+  reservation   Reservation      @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  type          NotificationType
+  createdAt     DateTime         @default(now())
+
+  @@unique([reservationId, type])
 }
 
 enum Role {

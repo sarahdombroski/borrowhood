@@ -406,7 +406,9 @@ export const ModelName = {
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  Push_Subscriptions: 'Push_Subscriptions',
+  NotificationJobs: 'NotificationJobs'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "group" | "membership" | "item" | "itemVisibility" | "reservation" | "session" | "account" | "verification" | "notification"
+    modelProps: "user" | "group" | "membership" | "item" | "itemVisibility" | "reservation" | "session" | "account" | "verification" | "notification" | "push_Subscriptions" | "notificationJobs"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1168,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Push_Subscriptions: {
+      payload: Prisma.$Push_SubscriptionsPayload<ExtArgs>
+      fields: Prisma.Push_SubscriptionsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.Push_SubscriptionsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.Push_SubscriptionsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>
+        }
+        findFirst: {
+          args: Prisma.Push_SubscriptionsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.Push_SubscriptionsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>
+        }
+        findMany: {
+          args: Prisma.Push_SubscriptionsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>[]
+        }
+        create: {
+          args: Prisma.Push_SubscriptionsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>
+        }
+        createMany: {
+          args: Prisma.Push_SubscriptionsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.Push_SubscriptionsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>[]
+        }
+        delete: {
+          args: Prisma.Push_SubscriptionsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>
+        }
+        update: {
+          args: Prisma.Push_SubscriptionsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>
+        }
+        deleteMany: {
+          args: Prisma.Push_SubscriptionsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.Push_SubscriptionsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.Push_SubscriptionsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>[]
+        }
+        upsert: {
+          args: Prisma.Push_SubscriptionsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Push_SubscriptionsPayload>
+        }
+        aggregate: {
+          args: Prisma.Push_SubscriptionsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePush_Subscriptions>
+        }
+        groupBy: {
+          args: Prisma.Push_SubscriptionsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Push_SubscriptionsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.Push_SubscriptionsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Push_SubscriptionsCountAggregateOutputType> | number
+        }
+      }
+    }
+    NotificationJobs: {
+      payload: Prisma.$NotificationJobsPayload<ExtArgs>
+      fields: Prisma.NotificationJobsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationJobsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificationJobsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>
+        }
+        findFirst: {
+          args: Prisma.NotificationJobsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificationJobsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>
+        }
+        findMany: {
+          args: Prisma.NotificationJobsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>[]
+        }
+        create: {
+          args: Prisma.NotificationJobsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>
+        }
+        createMany: {
+          args: Prisma.NotificationJobsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificationJobsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>[]
+        }
+        delete: {
+          args: Prisma.NotificationJobsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>
+        }
+        update: {
+          args: Prisma.NotificationJobsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificationJobsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificationJobsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificationJobsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>[]
+        }
+        upsert: {
+          args: Prisma.NotificationJobsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationJobsPayload>
+        }
+        aggregate: {
+          args: Prisma.NotificationJobsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotificationJobs>
+        }
+        groupBy: {
+          args: Prisma.NotificationJobsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationJobsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificationJobsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationJobsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1347,6 +1497,28 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const Push_SubscriptionsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  createdAt: 'createdAt'
+} as const
+
+export type Push_SubscriptionsScalarFieldEnum = (typeof Push_SubscriptionsScalarFieldEnum)[keyof typeof Push_SubscriptionsScalarFieldEnum]
+
+
+export const NotificationJobsScalarFieldEnum = {
+  id: 'id',
+  reservationId: 'reservationId',
+  type: 'type',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationJobsScalarFieldEnum = (typeof NotificationJobsScalarFieldEnum)[keyof typeof NotificationJobsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1688,6 +1860,8 @@ export type GlobalOmitConfig = {
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit
   notification?: Prisma.NotificationOmit
+  push_Subscriptions?: Prisma.Push_SubscriptionsOmit
+  notificationJobs?: Prisma.NotificationJobsOmit
 }
 
 /* Types for Logging */
