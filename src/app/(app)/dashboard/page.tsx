@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Item } from "@/app/generated/prisma/client";
 import { getMyGroups } from "../groups/actions";
 import { getOthersReservations } from "../reservations/actions";
+import { SwDebug } from "@/app/components/SwDebug";
 
 export default async function Dashboard() {
   const user = await getCurrentUser();
@@ -32,6 +33,7 @@ export default async function Dashboard() {
 
   return (
     <main>
+      <SwDebug />
       <h1 className="text-center">Welcome {user.name}!</h1>
 
       <div className="lg:grid grid-cols-3 gap-6">
