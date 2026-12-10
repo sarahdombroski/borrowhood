@@ -3,7 +3,7 @@
 import { archiveItemQuery, blackOutItemQuery, createItemQuery, getCurrentAvailabilityQuery, getGroupsItemIsSharedWithQuery, getItemByIdQuery, getMyItemsQuery, getNextReservationQuery, getReservedDaysQuery, getVisibleItemsQuery, reserveItemQuery, setItemVisibilityQuery, unarchiveItemQuery, updateItemQuery } from "@/lib/queries/items";
 import { requireUser } from "@/lib/session";
 import { createItemSchema, ReserveInput, ReserveResult, updateItemSchema } from "@/lib/validation/items";
-import { idSchema, idsSchema } from "@/lib/validation/schemas";
+import { idSchema, idsSchema, itemFilters, itemFiltersSchema } from "@/lib/validation/schemas";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -13,15 +13,17 @@ export async function getItemById(itemId: number) {
   return await getItemByIdQuery(user.id, id)
 }
 
-export async function getMyItems() {
+export async function getMyItems(filters: itemFilters={}) {
   const user = await requireUser();
-  return await getMyItemsQuery(user.id);
+  const parsed = itemFiltersSchema.parse(filters);
+  return await getMyItemsQuery(user.id, parsed);
 }
 
-export async function getVisibleItems(groupId: number) {
+export async function getVisibleItems(groupId: number, filters: itemFilters={}) {
   const id = idSchema.parse(groupId);
+  const parsed = itemFiltersSchema.parse(filters);
   const user = await requireUser();
-  return await getVisibleItemsQuery(user.id, id);
+  return await getVisibleItemsQuery(user.id, id, parsed);
 }
 
 export async function createItem(formData: FormData) {

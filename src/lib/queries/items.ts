@@ -4,6 +4,7 @@ import { prisma, requireItemOwner, requireMember, requireVisibleItem, visibleToU
 import { CreateItemInput, ReserveInput, ReserveResult, UpdateItemInput } from "../validation/items";
 import { z } from "zod";
 import { informOnwerOfNewReservation } from "../notify";
+import { itemFilters } from "../validation/schemas";
 
 export async function getItemByIdQuery(userId: string, itemId: number) {
   return prisma.item.findFirst({
@@ -11,23 +12,44 @@ export async function getItemByIdQuery(userId: string, itemId: number) {
   });
 }
 
-export async function getMyItemsQuery(userId: string) {
+export async function getMyItemsQuery(userId: string, filters: itemFilters={}) {
+  const search = filters.q
+  ? {
+    OR: [
+      { name: { contains: filters.q, mode: "insensitive" as const }},
+      { category: { contains: filters.q, mode: "insensitive" as const }}
+    ],
+  } : null;
+  
   return prisma.item.findMany({
-    where: { ownerId: userId }
+    where: { 
+      ownerId: userId,
+      ...(search ?? {})
+    }
   });
 }
 
-export async function getVisibleItemsQuery(userId: string, groupId: number) {
+export async function getVisibleItemsQuery(userId: string, groupId: number, filters: itemFilters={}) {
   const membership = await requireMember(userId, groupId);
   if(!membership) throw new Error("No group membership found");
+
+  const search = filters.q
+  ? {
+    OR: [
+      { name: { contains: filters.q, mode: "insensitive" as const }},
+      { category: { contains: filters.q, mode: "insensitive" as const }}
+    ],
+  } : null;
+
   return prisma.item.findMany({
     where: {
       isArchived: false,
       AND: [
         visibleToUser(userId),
         ...(groupId ? [{
-        itemVisibilities: { some: { groupId } } 
-      }]: []),
+          itemVisibilities: { some: { groupId } } 
+        }]: []),
+        ...(search ? [search] : [])
       ],
     },
     include: { itemVisibilities: { select: { groupId: true } } },

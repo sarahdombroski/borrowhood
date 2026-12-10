@@ -7,9 +7,17 @@ import LeaveGroupButton from "../components/LeaveGroupButton";
 import { getGroupById, getGroupMembers } from "../actions";
 import { NotFoundError } from "@/lib/errors";
 import { idParamSchema } from "@/lib/validation/schemas";
+import { ItemFilterBar } from "../../reservations/components/ItemFilterBar";
 
-export default async function GroupPage({ params }: { params: Promise<{ groupId: string }> }) {
+export default async function GroupPage({ 
+    params, 
+    searchParams 
+  } : { 
+    params: Promise<{ groupId: string }>;
+    searchParams: Promise<{ q?: string }>;
+  }) {
   const { groupId: rawGroupId } = await params;
+  const filters = await searchParams;
   const groupId = Number(idParamSchema.parse(rawGroupId));
   const user = await getCurrentUser();
   if (!user) notFound();
@@ -17,7 +25,7 @@ export default async function GroupPage({ params }: { params: Promise<{ groupId:
   const group = await getGroupById(groupId);
   if (!group) throw new NotFoundError();
   const membership = await requireMember(user.id, groupId);
-  const items = await getVisibleItems(group.id);
+  const items = await getVisibleItems(group.id, filters);
   const members = await getGroupMembers(groupId);
 
   return (
@@ -43,15 +51,18 @@ export default async function GroupPage({ params }: { params: Promise<{ groupId:
             </li>
           ))}
         </ul>
-        <ul className="border rounded p-3 min-h-[50vh]">
+        <div className="border rounded p-3 min-h-[50vh]">
           <h2 className="text-center">Items</h2>
-          {items.map((item) => (
-            <li key={item.id} className="grid grid-cols-[1fr_auto]">
-              <p>{item.name}</p>
-              <Link href={`../items/${item.id}/reserve?groupId=${groupId}`}>Reserve</Link>
-              </li>
-          ))}
-        </ul>
+          <ItemFilterBar />
+          <ul>
+            {items.map((item) => (
+              <li key={item.id} className="grid grid-cols-[1fr_auto]">
+                <p>{item.name}</p>
+                <Link href={`../items/${item.id}/reserve?groupId=${groupId}`}>Reserve</Link>
+                </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </>
   );

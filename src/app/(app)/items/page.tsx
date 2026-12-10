@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { createItem, getCurrentAvailability, getMyItems, getNextReservation } from "./actions";
+import { getCurrentAvailability, getMyItems, getNextReservation } from "./actions";
 import CreateItemButton from "./components/CreateItemButton";
 import { Item } from "@/app/generated/prisma/client";
+import { ItemFilterBar } from "../reservations/components/ItemFilterBar";
 
-export default async function Items() {
-  const items = await getMyItems();
+export default async function Items({ searchParams }: {searchParams: Promise<{ q?: string }>} ) {
+  const filters = await searchParams;
+  const items = await getMyItems(filters);
   const itemsInformation = await Promise.all(
     items.map((item) => getItemAvaliability(item))
   );
@@ -23,7 +25,9 @@ export default async function Items() {
         <CreateItemButton />
       </div>
 
-      {/* TODO: Implement a search function */}
+      <div className="w-full px-3 py-4">
+        <ItemFilterBar />
+      </div>
 
       <ul className="border rounded m-3 p-3 min-h-[50vh]">
         {itemsInformation.map((info) => (

@@ -8,4 +8,9 @@ export const idParamSchema = z.string().min(1).max(999).trim();
 
 export const joinCodeSchema = z.number().gte(10000000).lte(99999999);
 
-export const preemptReasonSchema = z.string().min(1).max(300)
+export const preemptReasonSchema = z.string().min(1).max(300);
+
+export const itemFiltersSchema = z.object({
+  q: z.string().trim().max(100).optional(),
+})
+export type itemFilters = z.infer<typeof itemFiltersSchema>
