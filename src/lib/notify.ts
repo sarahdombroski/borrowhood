@@ -1,6 +1,56 @@
 import { Notification, NotificationType, Prisma } from "@/app/generated/prisma/client";
 import { prisma } from "./prisma";
 import { sendPushToUser } from "./push";
+import { NotificationPayloads } from "./validation/notifications";
+
+function formatDate(value: string | Date) {
+  return new Date(value).toLocaleDateString();
+}
+
+function appendOptionalMessage(message: string | null) {
+  return message ? ` ${message}` : "";
+}
+
+function getNotificationBody(notification: Notification) {
+  switch (notification.type) {
+    case "EARLY_RETURN_REQUESTED": {
+      const payload = notification.payload as NotificationPayloads["EARLY_RETURN_REQUESTED"];
+      return `${payload.owner} has requested an early return ${payload.itemName}. If possible, please return the item as soon as you can.${appendOptionalMessage(payload.message)}`;
+    }
+    case "RESERVATION_PREEMPTED": {
+      const payload = notification.payload as NotificationPayloads["RESERVATION_PREEMPTED"];
+      return `Reservation on ${payload.itemName} has been preempted by ${payload.preemptedBy}.${appendOptionalMessage(payload.reason)}`;
+    }
+    case "RESERVATION_PENDING": {
+      const payload = notification.payload as NotificationPayloads["RESERVATION_PENDING"];
+      return `${payload.requester} has requested to reserve ${payload.itemName} from ${formatDate(payload.start)} to ${formatDate(payload.end)} and are awaiting your approval.${appendOptionalMessage(payload.message)}`;
+    }
+    case "RESERVATION_APPROVED": {
+      const payload = notification.payload as NotificationPayloads["RESERVATION_APPROVED"];
+      return `Your reservation on ${payload.itemName} from ${formatDate(payload.start)} to ${formatDate(payload.end)} has been approved. Don't forget to pick it up!${appendOptionalMessage(payload.message)}`;
+    }
+    case "RESERVATION_DENIED": {
+      const payload = notification.payload as NotificationPayloads["RESERVATION_DENIED"];
+      return `We're sorry, but your reservation on ${payload.itemName} has been denied.${appendOptionalMessage(payload.reason)}`;
+    }
+    case "RESERVATION_CANCELLED": {
+      const payload = notification.payload as NotificationPayloads["RESERVATION_CANCELLED"];
+      return `${payload.originalBorrower}'s reservation on ${payload.itemName} from ${formatDate(payload.originalStart)} to ${formatDate(payload.originalEnd)} has been cancelled.${appendOptionalMessage(payload.reason)}`;
+    }
+    case "RESERVATION_EXPIRED": {
+      const payload = notification.payload as NotificationPayloads["RESERVATION_EXPIRED"];
+      return `Your reservation on ${payload.itemName} from ${formatDate(payload.originalStart)} to ${formatDate(payload.originalEnd)} has expired. Try reaching out to the owner or submit the request again.`;
+    }
+    case "PICKUP_REMINDER": {
+      const payload = notification.payload as NotificationPayloads["PICKUP_REMINDER"];
+      return `Your reservation on ${payload.itemName} begins at ${formatDate(payload.originalStart)}. Don't forget to pick it up! The reservation ends on ${formatDate(payload.originalEnd)}.`;
+    }
+    case "OVERDUE_NUDGE": {
+      const payload = notification.payload as NotificationPayloads["OVERDUE_NUDGE"];
+      return `Your reservation on ${payload.itemName} ended on ${formatDate(payload.originalEnd)}. Please return it to it's owner.`;
+    }
+  }
+}
 
 export async function createNotifications(
   tx: Prisma.TransactionClient,
@@ -21,7 +71,7 @@ export async function createNotifications(
 export async function notify(notification: Notification): Promise<void> {
   await sendPushToUser(notification.recipientId, {
     title: "Borrowhood",
-    body: "You have a new notification.",
+    body: getNotificationBody(notification),
     url: "/reservations",
     tag: `notification-${notification.id}`
   });

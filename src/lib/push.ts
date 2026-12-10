@@ -17,7 +17,6 @@ type Payload = { title: string; body: string; url?: string; tag?: string };
 export async function sendPushToUser(userId: string, payload: Payload) {
   init();
   const subs = await getSubscriptionsForUserQuery(userId);
-  if (!subs) return;
 
   await Promise.all(
     subs.map(async (s) => {

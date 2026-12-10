@@ -5,7 +5,7 @@ import { getCurrentUser, requireUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { idSchema, idsSchema } from "@/lib/validation/schemas";
 import { z } from "zod";
-import { deletePushSubscriptionQuery, getSubscriptionsForUserQuery, savePushSubscriptionUpsert } from "@/lib/push-subscriptions";
+import { deletePushSubscriptionQuery, savePushSubscriptionUpsert } from "@/lib/push-subscriptions";
 
 export async function getNotfications() {
   const user = await getCurrentUser();
