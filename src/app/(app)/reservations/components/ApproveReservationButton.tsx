@@ -39,7 +39,7 @@ export default function ApproveReservationButton({ reservation, borrowerName, it
             onClick={confirmApprove} 
             disabled={isPending}
             className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
-          >{isPending ? "Cancelling..." : "Yes, approve"}</button>
+          >{isPending ? "Approving..." : "Yes, approve"}</button>
         </div>
       </dialog>
     </>
