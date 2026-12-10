@@ -107,12 +107,16 @@ export async function setItemVisibilityQuery(userId: string, itemId: number, gro
     if (memberships !== wanted.length) throw new ForbiddenError();
 
     await tx.itemVisibility.deleteMany({
-      where: { itemId, groupId: { notIn: wanted }},
+      where: wanted.length > 0
+        ? { itemId, groupId: { notIn: wanted } }
+        : { itemId },
     });
-    await tx.itemVisibility.createMany({
-      data: wanted.map((groupId) => ({ itemId, groupId })),
-      skipDuplicates: true
-    });
+    if (wanted.length > 0) {
+      await tx.itemVisibility.createMany({
+        data: wanted.map((groupId) => ({ itemId, groupId })),
+        skipDuplicates: true
+      });
+    }
   });
 }
 

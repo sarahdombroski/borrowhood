@@ -50,7 +50,7 @@ export async function setItemVisibility(itemId: number, formData: FormData) {
   const user = await requireUser();
 
   const formIds = formData.getAll("groupIds").map(Number);
-  const groupIds = idsSchema.parse(formIds);
+  const groupIds = formIds.length === 0 ? [] : idsSchema.parse(formIds);
   if (groupIds.some((id) => !Number.isInteger(id))) {
     throw new Error("Invalid group selection");
   }
