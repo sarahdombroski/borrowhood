@@ -4,18 +4,21 @@ import { ActionResult, toActionError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
 import { canRemoveOwnerFromGroup, createGroupQuery, getGroupByIdQuery, getGroupMemberCountQuery, getGroupMemberQuery, getMyGroupsQuery, joinGroupByCode, leaveGroupQuery } from "@/lib/queries/groups";
 import { requireUser } from "@/lib/session";
-import { idSchema, joinCodeSchema, nameSchema } from "@/lib/validation/schemas";
+import { descriptionSchema, idSchema, joinCodeSchema, nameSchema } from "@/lib/validation/schemas";
 import { redirect } from "next/navigation";
 
 export async function createGroup(formData: FormData): Promise<ActionResult<{ id: number }>> {
   try {
     const user = await requireUser();
-    const parsed = nameSchema.safeParse(formData.get("name"));
+    const parsedName = nameSchema.safeParse(formData.get("name"));
+    const parsedDesc = descriptionSchema.safeParse(formData.get("description"));
 
-    if (!parsed.success) {
-      return toActionError(parsed.error);
+    if (!parsedName.success) {
+      return toActionError(parsedName.error);
+    } else if (!parsedDesc.success) {
+      return toActionError(parsedDesc.error);
     }
-    const group = await createGroupQuery(user.id, parsed.data);
+    const group = await createGroupQuery(user.id, parsedName.data, parsedDesc.data);
     return {
       ok: true,
       data: { id: group.id }

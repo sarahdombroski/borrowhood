@@ -33,7 +33,6 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
       <div className="m-3">
         <p>Description: {item.description}</p>
         <p>Category: {item.category}</p>
-        <p>Max Loan: {item.maxLoan}</p>
         <p>Condition Notes: {item.conditionNotes}</p>
         <p>Replacement Value: {item.replacementValue}</p>
         <p>Last Updated: {item.updatedAt.toLocaleDateString()}</p>

@@ -31,6 +31,7 @@ export default async function GroupPage({
   return (
     <>
       <h1 className="text-center">{group.name}</h1>
+      <p className="text-center">{group.description}</p>
       <div className="flex justify-evenly">
         <p>Your role: {membership.role}</p>
         <LeaveGroupButton groupId={group.id} groupName={group.name} isIcon={false} />
