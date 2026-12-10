@@ -1,4 +1,4 @@
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { deletePushSubscriptionQuery, getSubscriptionsForUserQuery } from "./push-subscriptions";
 
 let configured = false;
