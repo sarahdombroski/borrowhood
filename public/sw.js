@@ -1,5 +1,5 @@
-const CACHE = "bh-shell-v1";
-const PRECACHE = ["/offline", "/192bhicon.png", "/512bhicon.png"];
+const CACHE = "bh-shell-v3";
+const PRECACHE = ["offline.html", "/192bhicon.png", "/512bhicon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
 
   // Page navigations: try network, fall back to the offline page
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).catch(() => caches.match("/offline")));
+    e.respondWith(fetch(req).catch(() => caches.match("/offline.html")));
     return;
   }
 

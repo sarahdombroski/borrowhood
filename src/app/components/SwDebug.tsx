@@ -8,7 +8,7 @@ export function SwDebug() {
       const reg = await navigator.serviceWorker?.getRegistration();
       const keys = await caches.keys();
       const hasOffline = keys.length
-        ? !!(await (await caches.open(keys[0])).match("/offline"))
+        ? !!(await (await caches.open(keys[0])).match("/offline.html"))
         : false;
       setInfo(
         `registered: ${!!reg} | active: ${reg?.active?.state} | controlled: ${!!navigator.serviceWorker.controller} | caches: ${keys.join(",")} | /offline cached: ${hasOffline}`

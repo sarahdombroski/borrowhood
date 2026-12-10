@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Offline - Borrowhood</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #efe8f4; color: #222;
+           padding: env(safe-area-inset-top) 1rem env(safe-area-inset-bottom); }
+    main { max-width: 40rem; margin: 0 auto; padding: 1rem 0; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.75rem; }
+    button { padding: 0.75rem 1rem; min-height: 44px; }
+  </style>
+</head>
+<body>
+  <main id="root"><p>Loading…</p></main>
+  <script>
+    const root = document.getElementById("root");
+
+    function el(tag, text) {
+      const e = document.createElement(tag);
+      if (text) e.textContent = text; // textContent, never innerHTML: item names are user data
+      return e;
+    }
+    const fmt = (s) => new Date(s).toLocaleDateString();
+
+    function readSchedule(userId) {
+      return new Promise((resolve, reject) => {
+        const open = indexedDB.open("bh-offline");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains("schedule")) {
+            db.close();
+            return resolve(undefined);
+          }
+          const req = db.transaction("schedule").objectStore("schedule").get(userId);
+          req.onsuccess = () => { db.close(); resolve(req.result); };
+          req.onerror = () => { db.close(); reject(req.error); };
+        };
+      });
+    }
+
+    function section(title, rows, showBorrower) {
+      const frag = document.createDocumentFragment();
+      frag.append(el("h2", title));
+      const ul = el("ul");
+      for (const r of rows || []) {
+        const li = el("li");
+        const who = showBorrower && r.borrowerName ? ` (${r.borrowerName})` : "";
+        li.append(el("span", `${r.itemName}${who} - ${r.status}`), el("br"),
+                  el("span", `${fmt(r.startDate)} - ${fmt(r.endDate)}`));
+        ul.append(li);
+      }
+      if (!rows || rows.length === 0) ul.append(el("li", "Nothing here."));
+      frag.append(ul);
+      return frag;
+    }
+
+    (async () => {
+      root.replaceChildren(el("h1", "You're offline"));
+      try {
+        const userId = localStorage.getItem("bh-last-user");
+        const cached = userId ? await readSchedule(userId) : undefined;
+        if (cached) {
+          root.append(el("p", `Last updated ${new Date(cached.savedAt).toLocaleTimeString()}`));
+          root.append(section("My reservations", cached.data.mine, false));
+          root.append(section("Reservations on my items", cached.data.onMyItems, true));
+        } else {
+          root.append(el("p", "No saved schedule on this device. Connect to the internet and open the app once to save it."));
+        }
+      } catch (e) {
+        root.append(el("p", "Couldn't read the saved schedule."));
+      }
+      const btn = el("button", "Try again");
+      btn.onclick = () => location.reload();
+      root.append(btn);
+    })();
+  </script>
+</body>
+</html>

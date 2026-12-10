@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <RegisterSW />
-        <Link href="/offline" prefetch className="hidden" aria-hidden tabIndex={-1} />
+        <Link href="/offline.html" prefetch className="hidden" aria-hidden tabIndex={-1} />
         <main>{children}</main>
         <Toaster />
       </body>
