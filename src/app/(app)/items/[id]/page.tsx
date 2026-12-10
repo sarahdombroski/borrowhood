@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import ShareItemButton from "@/app/components/ShareItemButton";
 import { requireUser } from "@/lib/session";
 import { getMyGroupsQuery } from "@/lib/queries/groups";
 import { getItemByIdQuery } from "@/lib/queries/items";
@@ -8,6 +7,7 @@ import DeleteItemButton from "../components/DeleteItemButton";
 import { CheckCheck } from "lucide-react";
 import { ReservePicker } from "@/app/components/ReservePicker";
 import { idParamSchema } from "@/lib/validation/schemas";
+import ShareWithGroupButton from "../components/ShareWithGroupButton";
 
 export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
@@ -48,10 +48,11 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         <div className="border rounded m-2 p-2">
           <h2 className="text-center">Groups</h2>
           <div className="flex justify-center">
-            <ShareItemButton
+            <ShareWithGroupButton
               itemId={item.id}
               itemName={item.name}
               groups={shareableGroups}
+              sharedGroupIds={sharedWith}
             />
           </div>
           <ul>
