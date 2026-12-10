@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { RegisterSW } from "./components/RegisterSW";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <RegisterSW />
+        <Link href="/offline" prefetch className="hidden" aria-hidden tabIndex={-1} />
         <main>{children}</main>
         <Toaster />
       </body>
