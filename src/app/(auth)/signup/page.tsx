@@ -21,7 +21,7 @@ export default function Signup() {
 
   return (
     <>
-      <img src="borrowhood.png" alt="borrowhood logo" className="max-w-sm m-auto" />
+      <img src="/borrowhood.png" alt="borrowhood logo" className="max-w-sm m-auto" />
       <form onSubmit={onSubmit} className="border-2 border-black rounded-lg p-2 m-4 flex flex-col gap-3">
         <p>Enter your information to sign up:</p>
         <input name="name" placeholder="Name" required />

@@ -20,7 +20,7 @@ export default function Login() {
 
   return (
     <>
-      <img src="borrowhood.png" alt="borrowhood logo" className="max-w-sm m-auto" />
+      <img src="/borrowhood.png" alt="borrowhood logo" className="max-w-sm m-auto" />
       <form onSubmit={onSubmit} className="border-2 border-black rounded-lg p-2 m-4 flex flex-col gap-3">
         <p>Enter your log in information here:</p>
         <input name="email" type="email" placeholder="Email" required />

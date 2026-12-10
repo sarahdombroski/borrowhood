@@ -3,8 +3,13 @@ import { getOthersReservations, getReservations } from "./actions";
 import { getItemById } from "../items/actions";
 import ApproveReservationButton from "./components/ApproveReservationButton";
 import DenyReservationButton from "./components/DenyReservationButton";
+import { SaveOffline } from "@/app/components/SaveOffline";
+import { getCurrentUser } from "@/lib/session";
+import { NotFoundError } from "@/lib/errors";
 
 export default async function Reservations() {
+  const user = await getCurrentUser();
+  if (!user) throw new NotFoundError();
   const reservations = await getReservations();
   const reservedItems = await Promise.all(
     reservations.map(async (r) => {
@@ -28,8 +33,27 @@ export default async function Reservations() {
     }),
   );
 
+  const offlineData = {
+    mine: reservedItems.map(({ reservation: r, item }) => ({
+      id: r.id,
+      itemName: item?.name ?? "Unknown item",
+      status: r.status,
+      startDate: r.startDate.toISOString(),
+      endDate: r.endDate.toISOString(),
+    })),
+    onMyItems: othersReservedItems.map(({ reservation: r, borrower, item }) => ({
+      id: r.id,
+      itemName: item?.name ?? "Unknown item",
+      borrowerName: borrower.name,
+      status: r.status,
+      startDate: r.startDate.toISOString(),
+      endDate: r.endDate.toISOString(),
+    })),
+  }
+
   return (
     <main>
+      <SaveOffline userId={user.id} data={offlineData} />
       <h1 className="text-center">Reservations</h1>
       <div className="md:grid grid-cols-[1fr_1fr] items_center gap-4 py-2 m-2">
         <ul className="border rounded p-2 min-h-[50vh] mb-3 md:mb-0">

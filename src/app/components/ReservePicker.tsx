@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { DateRange, DayPicker } from "react-day-picker";
 import { reserveItem } from "../(app)/items/actions";
 import { useRouter } from "next/navigation";
+import { useOnlineStatus } from "@/lib/use-online-status";
 
 type Booked = { 
   startDate: Date;
@@ -21,7 +22,13 @@ export function ReservePicker({ itemId, booked, isOwner }: { itemId: number; boo
     to: new Date(b.endDate.getTime() - 86_400_000),
   }));
 
+  const online = useOnlineStatus();
+
   function submit() {
+    if (!online) {
+      setError("You're offine, Reconnect to reserve.");
+      return;
+    }
     if (!range?.from || !range?.to) return;
 
     const start = new Date(range.from);
@@ -31,17 +38,22 @@ export function ReservePicker({ itemId, booked, isOwner }: { itemId: number; boo
     end.setDate(end.getDate() + 1);
 
     startTransition(async () => {
-      const result = await reserveItem({
-        itemId,
-        startDate: start.toISOString(),
-        endDate: end.toISOString(),
-      });
-      if (result.ok) {
-        setError(null);
-        setRange(undefined);
-        router.push("../../reservations");
+      try {
+        const result = await reserveItem({
+          itemId,
+          startDate: start.toISOString(),
+          endDate: end.toISOString(),
+        });
+        if (result.ok) {
+          setRange(undefined);
+          setError(null);
+          router.push("../../reservations");
+        } else {
+          setError(messages[result.error]);
+        }
+      } catch {
+        setError("Couldn't reach the server. Check your connection and try again.");
       }
-      setError(result.ok ? null : messages[result.error]);
     });
   }
 
@@ -60,16 +72,15 @@ export function ReservePicker({ itemId, booked, isOwner }: { itemId: number; boo
         <p>{range.from.toLocaleDateString()} to {range.to.toLocaleDateString()}</p>
       )}
       {error && <p role="alert">{error}</p>}
-      {isOwner == false && (
-        <button onClick={submit} disabled={isPending || !range?.from || !range?.to}>
-          {isPending ? "Reserving..." : "Reserve"}
-        </button>
-      )}
-      {isOwner && (
-        <button onClick={submit} disabled={isPending || !range?.from || !range?.to}>
-          {isPending ? "Reserving..." : "Black Out"}
-        </button>
-      )}
+      <button onClick={submit} disabled={!online || isPending || !range?.from || !range?.to}>
+        {!online ? "You're offline"
+          : isPending
+            ? "Reserving..."
+            : isOwner
+              ? "Black Out"
+              : "Reserve"
+        }
+      </button>
     </div>
   );
 }

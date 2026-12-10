@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div>
             <div className="flex flex-row items-center justify-around">
                 <Link href="/dashboard">
-                    <img src="borrowhood.png" alt="borrowhood logo" className="max-w-xs" />
+                    <img src="/borrowhood.png" alt="borrowhood logo" className="max-w-xs" />
                 </Link>
             </div>
             <nav className="flex flex-row items-center justify-between m-3">
