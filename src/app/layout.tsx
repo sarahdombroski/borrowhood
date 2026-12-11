@@ -43,7 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RegisterSW />
         <Link href="/offline.html" prefetch className="hidden" aria-hidden tabIndex={-1} />
         <main>{children}</main>
-        <Toaster />
+        <Toaster
+          toastOptions={{
+            duration: 4000,
+            error: { duration: 6000 },
+          }}
+        />
       </body>
     </html>
   );
