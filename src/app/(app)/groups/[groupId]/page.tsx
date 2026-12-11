@@ -11,7 +11,6 @@ import { ItemFilterBar } from "../../reservations/components/ItemFilterBar";
 import ApproveRequestButton from "../components/ApproveRequestButton";
 import DenyRequestButton from "../components/DenyRequestButton";
 import RemoveMemberButton from "../components/RemoveMemberButton";
-import { Pencil } from "lucide-react";
 import EditGroupButton from "../components/EditGroupButton";
 
 export default async function GroupPage({ 

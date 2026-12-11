@@ -1,21 +1,25 @@
 "use client"
 
-import { useRef, useState } from "react";
-import { unstable_rethrow } from "next/navigation";
+import { useRef, useTransition } from "react";
 import { createItem } from "../actions";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function CreateItemButton() {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
-  async function handleCreate(formData: FormData) {
-    setError(null);
-    try {
-      await createItem(formData);
-    } catch (error) {
-      unstable_rethrow(error);
-      setError("Unable to create the item. Please try again.");
-    }
+  function handleCreate(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(async () => {
+      const result = await createItem(formData);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("Item created successfully");
+      dialogRef.current?.close();
+      router.push(`/items/${result.data.id}`);
+    });
   }
 
   return (
@@ -32,7 +36,7 @@ export default function CreateItemButton() {
         className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
       >
         <h2 className="mb-4 text-xl font-semibold">Create an item:</h2>
-        <form action={handleCreate} className="space-y-5">
+        <form onSubmit={handleCreate} className="space-y-5">
           <input 
             name="name" 
             placeholder="Item name" 
@@ -69,9 +73,9 @@ export default function CreateItemButton() {
             <button 
               type="submit"
               className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
-            >Create Item</button>
+            disabled={isPending}
+            >{isPending ? "Creating..." : "Create Item"}</button>
           </div>
-          {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         </form>
       </dialog>
     </>

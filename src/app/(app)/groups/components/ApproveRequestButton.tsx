@@ -4,21 +4,21 @@ import { useRef, useTransition } from "react";
 import { acceptJoinRequest } from "../actions";
 import toast from "react-hot-toast";
 import { Check } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function ApproveRequestButton({requesterId, groupId, requesterName}: {requesterId: string, groupId: number, requesterName: string}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransaction] = useTransition();
+  const router = useRouter();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     startTransaction(async () => {
       const result = await acceptJoinRequest(requesterId, groupId, true);
-      // if (!result.ok) {
-      //   toast.error(result.error.message);
-      //   return;
-      // }
+      if (!result.ok) { toast.error(result.error.message); return; }
       toast.success("Member accepted successfully");
       dialogRef.current?.close();
+      router.refresh();
     })
   }
 

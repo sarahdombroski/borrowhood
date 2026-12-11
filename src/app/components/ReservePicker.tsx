@@ -5,6 +5,7 @@ import { DateRange, DayPicker } from "react-day-picker";
 import { reserveItem } from "../(app)/items/actions";
 import { useRouter } from "next/navigation";
 import { useOnlineStatus } from "@/lib/use-online-status";
+import toast from "react-hot-toast";
 
 type Booked = { 
   startDate: Date;
@@ -47,12 +48,15 @@ export function ReservePicker({ itemId, booked, isOwner }: { itemId: number; boo
         if (result.ok) {
           setRange(undefined);
           setError(null);
+          toast.success(isOwner ? "Item blocked off" : "Reservation requested");
           router.push("../../reservations");
         } else {
           setError(messages[result.error]);
+          toast.error(messages[result.error]);
         }
       } catch {
         setError("Couldn't reach the server. Check your connection and try again.");
+        toast.error("Couldn't reach the server. Check your connection and try again.");
       }
     });
   }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { deleteNotificationAction, getNotfications, markAsReadAction } from "../actions";
 import { Notification } from "../generated/prisma/client";
 import { NotificationPayloads } from "@/lib/validation/notifications";
+import toast from "react-hot-toast";
 
 export function NotificationInbox() {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,6 +41,7 @@ export function NotificationInbox() {
       );
     } catch (error) {
       console.error("Failed to mark notifications as read:", error);
+      toast.error("Could not mark notifications as read");
     }
   }
 
@@ -49,8 +51,10 @@ export function NotificationInbox() {
       setNotifications((prev) => 
         prev.filter((notification) => notification.id !== notificationId)
       );
+      toast.success("Notification deleted");
     } catch (error) {
       console.error("Failed to delete notification:", error);
+      toast.error("Could not delete notification");
     }
   }
 

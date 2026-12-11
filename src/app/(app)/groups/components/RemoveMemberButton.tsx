@@ -3,14 +3,21 @@
 import { useRef, useTransition } from "react";
 import { removeMember } from "../actions";
 import { Trash } from "lucide-react";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 export default function RemoveMemberButton({ groupId, groupName, memberName, memberId }: { groupId: number, groupName: string, memberName: string, memberId: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function confirmLeave() {
     startTransition(async () => {
-      await removeMember(groupId, memberId);
+      const result = await removeMember(groupId, memberId);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success(`${memberName} was removed from the group`);
+      dialogRef.current?.close();
+      router.refresh();
     });
   }
 
@@ -24,7 +31,7 @@ export default function RemoveMemberButton({ groupId, groupName, memberName, mem
         ref={dialogRef}
         className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
       >
-        <p>Remove {memberName} from {groupName}? They'll need a new invite to rejoin.</p>
+        <p>Remove {memberName} from {groupName}? They&apos;ll need a new invite to rejoin.</p>
         <div className="flex justify-end gap-3">
           <button 
             onClick={() => dialogRef.current?.close()} 

@@ -1,11 +1,11 @@
 "use server";
 
 import { archiveItemQuery, blackOutItemQuery, createItemQuery, getCurrentAvailabilityQuery, getGroupsItemIsSharedWithQuery, getItemByIdQuery, getMyItemsQuery, getNextReservationQuery, getReservedDaysQuery, getVisibleItemsQuery, reserveItemQuery, setItemVisibilityQuery, unarchiveItemQuery, updateItemQuery } from "@/lib/queries/items";
+import { ActionResult, toActionError } from "@/lib/errors";
 import { requireUser } from "@/lib/session";
 import { createItemSchema, ReserveInput, ReserveResult, updateItemSchema } from "@/lib/validation/items";
 import { idSchema, idsSchema, itemFilters, itemFiltersSchema } from "@/lib/validation/schemas";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 
 export async function getItemById(itemId: number) {
   const id = idSchema.parse(itemId);
@@ -26,14 +26,16 @@ export async function getVisibleItems(groupId: number, filters: itemFilters={}) 
   return await getVisibleItemsQuery(user.id, id, parsed);
 }
 
-export async function createItem(formData: FormData) {
-  const user = await requireUser();
-
-  const parsed = createItemSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) throw new Error(parsed.error.issues[0].message);
-
-  const item = await createItemQuery(user.id, parsed.data);
-  redirect(`/items/${item.id}`);
+export async function createItem(formData: FormData): Promise<ActionResult<{ id: number }>> {
+  try {
+    const user = await requireUser();
+    const parsed = createItemSchema.safeParse(Object.fromEntries(formData));
+    if (!parsed.success) throw new Error(parsed.error.issues[0].message);
+    const item = await createItemQuery(user.id, parsed.data);
+    return { ok: true, data: { id: item.id } };
+  } catch (error) {
+    return toActionError(error);
+  }
 }
 
 export async function updateItem(itemId: number, formData: FormData) {
@@ -45,7 +47,8 @@ export async function updateItem(itemId: number, formData: FormData) {
   return await updateItemQuery(user.id, itemId, parsed.data, parsed.data.expectedUpdatedAt);
 }
 
-export async function setItemVisibility(itemId: number, formData: FormData) {
+export async function setItemVisibility(itemId: number, formData: FormData): Promise<ActionResult> {
+ try {
   const id = idSchema.parse(itemId);
   const user = await requireUser();
 
@@ -57,6 +60,10 @@ export async function setItemVisibility(itemId: number, formData: FormData) {
   await setItemVisibilityQuery(user.id, id, groupIds);
   revalidatePath(`/items/${id}`);
   revalidatePath("/items");
+  return { ok: true, data: undefined };
+ } catch (error) {
+  return toActionError(error);
+ }
 }
 
 export async function getGroupsItemIsSharedWith(itemId: number) {
@@ -65,18 +72,26 @@ export async function getGroupsItemIsSharedWith(itemId: number) {
   return await getGroupsItemIsSharedWithQuery(user.id, id);
 }
 
-export async function archiveItem(itemId: number) {
+export async function archiveItem(itemId: number): Promise<ActionResult> {
+ try {
   const id = idSchema.parse(itemId);
   const user = await requireUser();
   await archiveItemQuery(user.id, id);
-  redirect('/items');
+  return { ok: true, data: undefined };
+ } catch (error) {
+  return toActionError(error);
+ }
 }
 
-export async function unArchiveItem(itemId: number) {
+export async function unArchiveItem(itemId: number): Promise<ActionResult> {
+ try {
   const id = idSchema.parse(itemId);
   const user = await requireUser();
   await unarchiveItemQuery(user.id, id);
-  redirect('/items');
+  return { ok: true, data: undefined };
+ } catch (error) {
+  return toActionError(error);
+ }
 }
 
 export async function reserveItem(input: unknown): Promise<ReserveResult> {

@@ -4,14 +4,21 @@ import { useRef, useTransition } from "react";
 import { approveRequest } from "../actions";
 import { Reservation } from "@/app/generated/prisma/client";
 import { Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function ApproveReservationButton({ reservation, borrowerName, itemName }: { reservation: Reservation, borrowerName: string, itemName?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function confirmApprove() {
     startTransition(async () => {
-      await approveRequest(reservation.id);
+      const result = await approveRequest(reservation.id);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("Reservation approved");
+      dialogRef.current?.close();
+      router.push("/reservations");
     });
   }
 

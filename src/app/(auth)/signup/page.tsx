@@ -2,6 +2,7 @@
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function Signup() {
   const router = useRouter();
@@ -15,7 +16,13 @@ export default function Signup() {
       email: String(form.get("email")),
       password: String(form.get("password")),
     });
-    if (error) return setError(error.message ?? "Sign up failed");
+    if (error) {
+      const message = error.message ?? "Sign up failed";
+      setError(message);
+      toast.error(message);
+      return;
+    }
+    toast.success("Account created successfully");
     router.push("/dashboard");
   }
 

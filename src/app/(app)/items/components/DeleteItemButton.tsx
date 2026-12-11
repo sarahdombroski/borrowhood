@@ -2,14 +2,21 @@
 
 import { useRef, useTransition } from "react";
 import { archiveItem } from "../actions";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function DeleteItemButton({ itemId, itemName }: { itemId: number, itemName: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function confirmArchive() {
     startTransition(async () => {
-      await archiveItem(itemId);
+      const result = await archiveItem(itemId);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("Item deleted");
+      dialogRef.current?.close();
+      router.push("/items");
     });
   }
 

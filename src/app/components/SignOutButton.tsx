@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { clearOfflineData } from "@/lib/offline-store";
 import { removePushSubscription } from "../actions";
+import toast from "react-hot-toast";
 
 export default function SignOutButton() {
   const router = useRouter();
@@ -19,14 +20,11 @@ export default function SignOutButton() {
     } catch (e) {
       console.error("failed to clear offline data", e);
     }
-    await authClient.signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          router.push("/login");
-          router.refresh();
-        },
-      },
-    });
+    const { error } = await authClient.signOut();
+    if (error) return toast.error(error.message ?? "Could not sign out");
+    toast.success("Signed out");
+    router.push("/login");
+    router.refresh();
   }
 
   return <button onClick={onClick}>Sign out</button>;

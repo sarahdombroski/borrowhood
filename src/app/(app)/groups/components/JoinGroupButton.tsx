@@ -1,10 +1,26 @@
 "use client"
 
-import { useRef } from "react";
+import { useRef, useTransition } from "react";
 import { joinGroup } from "../actions";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function JoinGroupButton() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(async () => {
+      const result = await joinGroup(formData);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("Join request sent");
+      dialogRef.current?.close();
+      router.push("/groups");
+    });
+  }
 
   return (
     <>
@@ -19,7 +35,7 @@ export default function JoinGroupButton() {
         className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
       >
         <h2 className="mb-4 text-xl font-semibold">Join a group:</h2>
-        <form action={joinGroup} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <input 
             name="joinCode" 
             placeholder="Join code" 
@@ -33,8 +49,9 @@ export default function JoinGroupButton() {
             >Cancel</button>
             <button 
               type="submit"
+              disabled={isPending}
               className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
-            >Join Group</button>
+            >{isPending ? "Joining..." : "Join Group"}</button>
           </div>
           {/* TODO: Create some kind of warning when join fails */}
         </form>

@@ -2,14 +2,21 @@
 
 import { useRef, useTransition } from "react";
 import { cancelReservation } from "../actions";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function CancelReservationButton({ reservationId, itemName }: { reservationId: number, itemName: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function confirmCancel() {
     startTransition(async () => {
-      await cancelReservation(reservationId);
+      const result = await cancelReservation(reservationId);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("Reservation cancelled");
+      dialogRef.current?.close();
+      router.push("/reservations");
     });
   }
 

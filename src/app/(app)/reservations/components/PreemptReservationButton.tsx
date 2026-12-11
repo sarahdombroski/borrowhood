@@ -2,14 +2,21 @@
 
 import { useRef, useTransition } from "react";
 import { preemptItem } from "../actions";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function PreemptReservationButton({ reservationId, itemName }: { reservationId: number, itemName: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function confirmPreempt() {
     startTransition(async () => {
-      await preemptItem(reservationId, "preempted bc i said so");
+      const result = await preemptItem(reservationId, "preempted bc i said so");
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("Reservation preempted");
+      dialogRef.current?.close();
+      router.push("/reservations");
     });
   }
 

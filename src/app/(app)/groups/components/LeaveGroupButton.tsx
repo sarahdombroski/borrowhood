@@ -3,14 +3,20 @@
 import { useRef, useTransition } from "react";
 import { leaveGroup } from "../actions";
 import { X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function LeaveGroupButton({ groupId, groupName, isIcon }: { groupId: number, groupName: string, isIcon: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function confirmLeave() {
     startTransition(async () => {
-      await leaveGroup(groupId);
+      const result = await leaveGroup(groupId);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("You left the group");
+      router.push("/groups");
     });
   }
 
@@ -22,7 +28,7 @@ export default function LeaveGroupButton({ groupId, groupName, isIcon }: { group
         ref={dialogRef}
         className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
       >
-        <p>Leave {groupName}? You'll need a new invite to rejoin.</p>
+        <p>Leave {groupName}? You&apos;ll need a new invite to rejoin.</p>
         <div className="flex justify-end gap-3">
           <button 
             onClick={() => dialogRef.current?.close()} 

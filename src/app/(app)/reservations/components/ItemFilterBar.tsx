@@ -1,6 +1,6 @@
 "use client";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import SearchBar from "./SearchBar";
 
 export function ItemFilterBar() {
@@ -9,17 +9,21 @@ export function ItemFilterBar() {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
 
+  const update = useCallback((key: string, value: string) => {
+    const currentQuery = params.toString();
+    const next = new URLSearchParams(currentQuery);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    const nextQuery = next.toString();
+    if (nextQuery === currentQuery) return;
+    router.replace(nextQuery ? `${pathname}?${nextQuery}` : pathname);
+  }, [params, pathname, router]);
+
   // debounce text -> URL
   useEffect(() => {
     const t = setTimeout(() => update("q", q), 250);
     return () => clearTimeout(t);
-  }, [q]);
-
-  function update(key: string, value: string) {
-    const next = new URLSearchParams(params.toString());
-    value ? next.set(key, value) : next.delete(key);
-    router.replace(`${pathname}?${next.toString()}`);
-  }
+  }, [q, update]);
 
   return (
     <div>

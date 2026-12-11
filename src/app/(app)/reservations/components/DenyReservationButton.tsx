@@ -4,14 +4,21 @@ import { useRef, useTransition } from "react";
 import { declineRequest } from "../actions";
 import { Reservation } from "@/app/generated/prisma/client";
 import { X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function DenyReservationButton({ reservation, borrowerName, itemName }: { reservation: Reservation, borrowerName: string, itemName?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function confirmDeny() {
     startTransition(async () => {
-      await declineRequest(reservation.id);
+      const result = await declineRequest(reservation.id);
+      if (!result.ok) { toast.error(result.error.message); return; }
+      toast.success("Reservation denied");
+      dialogRef.current?.close();
+      router.push("/reservations");
     });
   }
 

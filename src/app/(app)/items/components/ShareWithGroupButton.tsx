@@ -2,6 +2,8 @@
 
 import { useRef, useTransition } from "react";
 import { setItemVisibility } from "../actions";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 type ShareableGroup = {
   id: number;
@@ -21,13 +23,17 @@ export default function ShareWithGroupButton({
   }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
      e.preventDefault();
       const formData = new FormData(e.currentTarget);
       startTransition(async () => {
-        await setItemVisibility(itemId, formData);
+        const result = await setItemVisibility(itemId, formData);
+        if (!result.ok) { toast.error(result.error.message); return; }
+        toast.success("Sharing settings updated");
         dialogRef.current?.close();
+        router.refresh();
       });
   }
 

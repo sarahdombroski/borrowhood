@@ -4,10 +4,12 @@ import { useRef, useTransition } from "react";
 import { editGroup } from "../actions";
 import toast from "react-hot-toast";
 import { Pencil } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function EditGroupButton({groupId, groupName, groupDescription}: {groupId: number, groupName: string, groupDescription: string | null}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,6 +22,7 @@ export default function EditGroupButton({groupId, groupName, groupDescription}: 
       }
       toast.success("Group updated successfully");
       dialogRef.current?.close();
+      router.refresh();
     })
   }
 
