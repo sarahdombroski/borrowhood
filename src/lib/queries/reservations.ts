@@ -3,13 +3,22 @@ import { prisma, requireVisibleReservation } from "../prisma";
 import { informOfApproved, informOfCancelled, informOfDenied, informOfPreempt, requestPreempt } from "../notify";
 
 export async function getReservationsQuery(userId: string) {
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
   return await prisma.reservation.findMany({
-    where: { borrowerId: userId },
+    where: { borrowerId: userId,
+      endDate: {
+        gte: thirtyDaysAgo
+      }
+     },
     orderBy: { startDate: "asc" }
   });
 }
 
 export async function getOthersReservationsQuery(userId: string) {
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
   const items = await prisma.item.findMany({
     where: { ownerId: userId }
   });
@@ -20,6 +29,9 @@ export async function getOthersReservationsQuery(userId: string) {
     where: {
       itemId: {
         in: itemIds
+      },
+      endDate: {
+        gte: thirtyDaysAgo
       },
       status: {
         not: "OWNER_BLACKED_OUT"
