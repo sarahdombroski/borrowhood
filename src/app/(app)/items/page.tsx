@@ -1,12 +1,22 @@
 import Link from "next/link";
-import { getCurrentAvailability, getMyItems, getNextReservation } from "./actions";
+import { v2 as cloudinary } from "cloudinary";
+import { getCurrentAvailability, getNextReservation } from "./actions";
 import CreateItemButton from "./components/CreateItemButton";
 import { Item } from "@/app/generated/prisma/client";
+import { itemPhotoFolder } from "@/lib/item-photos";
+import { getMyItemsQuery } from "@/lib/queries/items";
+import { requireUser } from "@/lib/session";
+import { itemFiltersSchema } from "@/lib/validation/schemas";
 import { ItemFilterBar } from "../reservations/components/ItemFilterBar";
 
 export default async function Items({ searchParams }: {searchParams: Promise<{ q?: string }>} ) {
-  const filters = await searchParams;
-  const items = await getMyItems(filters);
+  const user = await requireUser();
+  const filters = itemFiltersSchema.parse(await searchParams);
+  const items = await getMyItemsQuery(user.id, filters);
+  const { cloud_name, api_key, api_secret } = cloudinary.config();
+  const photoUpload = cloud_name && api_key && api_secret
+    ? { cloudName: cloud_name, apiKey: api_key, folder: itemPhotoFolder(user.id) }
+    : undefined;
   const itemsInformation = await Promise.all(
     items.map((item) => getItemAvaliability(item))
   );
@@ -22,7 +32,7 @@ export default async function Items({ searchParams }: {searchParams: Promise<{ q
     <main>
       <div className="text-center">
         <h1>Items</h1>
-        <CreateItemButton />
+        <CreateItemButton photoUpload={photoUpload} />
       </div>
 
       <div className="w-full px-3 py-4">

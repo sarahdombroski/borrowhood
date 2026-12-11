@@ -4,6 +4,7 @@ import { getMyGroupsQuery } from "@/lib/queries/groups";
 import { getItemByIdQuery } from "@/lib/queries/items";
 import { getCurrentAvailability, getGroupsItemIsSharedWith, getReservedDays } from "../actions";
 import DeleteItemButton from "../components/DeleteItemButton";
+import ItemPhotoGallery from "../components/ItemPhotoGallery";
 import { CheckCheck } from "lucide-react";
 import { ReservePicker } from "@/app/components/ReservePicker";
 import { idParamSchema } from "@/lib/validation/schemas";
@@ -30,6 +31,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   return (
     <>
       <h1 className="text-center">{item.name}</h1>
+      <ItemPhotoGallery name={item.name} photoIds={item.imagePublicIds} />
       <div className="m-3">
         <p>Description: {item.description}</p>
         <p>Category: {item.category}</p>

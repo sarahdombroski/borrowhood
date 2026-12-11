@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/session";
 import { getItemByIdQuery } from "@/lib/queries/items";
 import { ReservePicker } from "@/app/components/ReservePicker";
 import { getReservedDays } from "../../actions";
+import ItemPhotoGallery from "../../components/ItemPhotoGallery";
 import Link from "next/link";
 import { ArrowBigLeft } from "lucide-react";
 import { idParamSchema } from "@/lib/validation/schemas";
@@ -36,6 +37,7 @@ export default async function ReserveItem({
       {groupId !== undefined && (
         <Link href={`/groups/${groupId}`} className="flex justify-center"><ArrowBigLeft />Back to group</Link>
       )}
+      <ItemPhotoGallery name={item.name} photoIds={item.imagePublicIds} />
       <div className="m-4">
         <p>Description: {item.description}</p>
         <p>Category: {item.category}</p>

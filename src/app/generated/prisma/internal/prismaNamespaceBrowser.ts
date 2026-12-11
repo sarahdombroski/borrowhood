@@ -87,6 +87,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   emailVerified: 'emailVerified',
   image: 'image',
+  imagePublicId: 'imagePublicId',
   name: 'name',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -135,7 +136,7 @@ export const ItemScalarFieldEnum = {
   description: 'description',
   conditionNotes: 'conditionNotes',
   replacementValue: 'replacementValue',
-  photoUrl: 'photoUrl',
+  imagePublicIds: 'imagePublicIds',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   isArchived: 'isArchived',

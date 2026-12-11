@@ -43,7 +43,6 @@ export type ItemMinAggregateOutputType = {
   description: string | null
   conditionNotes: string | null
   replacementValue: string | null
-  photoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
   isArchived: boolean | null
@@ -59,7 +58,6 @@ export type ItemMaxAggregateOutputType = {
   description: string | null
   conditionNotes: string | null
   replacementValue: string | null
-  photoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
   isArchived: boolean | null
@@ -75,7 +73,7 @@ export type ItemCountAggregateOutputType = {
   description: number
   conditionNotes: number
   replacementValue: number
-  photoUrl: number
+  imagePublicIds: number
   createdAt: number
   updatedAt: number
   isArchived: number
@@ -103,7 +101,6 @@ export type ItemMinAggregateInputType = {
   description?: true
   conditionNotes?: true
   replacementValue?: true
-  photoUrl?: true
   createdAt?: true
   updatedAt?: true
   isArchived?: true
@@ -119,7 +116,6 @@ export type ItemMaxAggregateInputType = {
   description?: true
   conditionNotes?: true
   replacementValue?: true
-  photoUrl?: true
   createdAt?: true
   updatedAt?: true
   isArchived?: true
@@ -135,7 +131,7 @@ export type ItemCountAggregateInputType = {
   description?: true
   conditionNotes?: true
   replacementValue?: true
-  photoUrl?: true
+  imagePublicIds?: true
   createdAt?: true
   updatedAt?: true
   isArchived?: true
@@ -238,7 +234,7 @@ export type ItemGroupByOutputType = {
   description: string | null
   conditionNotes: string | null
   replacementValue: string | null
-  photoUrl: string | null
+  imagePublicIds: string[]
   createdAt: Date
   updatedAt: Date
   isArchived: boolean
@@ -277,7 +273,7 @@ export type ItemWhereInput = {
   description?: Prisma.StringNullableFilter<"Item"> | string | null
   conditionNotes?: Prisma.StringNullableFilter<"Item"> | string | null
   replacementValue?: Prisma.StringNullableFilter<"Item"> | string | null
-  photoUrl?: Prisma.StringNullableFilter<"Item"> | string | null
+  imagePublicIds?: Prisma.StringNullableListFilter<"Item">
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   isArchived?: Prisma.BoolFilter<"Item"> | boolean
@@ -296,7 +292,7 @@ export type ItemOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   conditionNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   replacementValue?: Prisma.SortOrderInput | Prisma.SortOrder
-  photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagePublicIds?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
@@ -318,7 +314,7 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Item"> | string | null
   conditionNotes?: Prisma.StringNullableFilter<"Item"> | string | null
   replacementValue?: Prisma.StringNullableFilter<"Item"> | string | null
-  photoUrl?: Prisma.StringNullableFilter<"Item"> | string | null
+  imagePublicIds?: Prisma.StringNullableListFilter<"Item">
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   isArchived?: Prisma.BoolFilter<"Item"> | boolean
@@ -337,7 +333,7 @@ export type ItemOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   conditionNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   replacementValue?: Prisma.SortOrderInput | Prisma.SortOrder
-  photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagePublicIds?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
@@ -361,7 +357,7 @@ export type ItemScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
   conditionNotes?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
   replacementValue?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
-  photoUrl?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
+  imagePublicIds?: Prisma.StringNullableListFilter<"Item">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
   isArchived?: Prisma.BoolWithAggregatesFilter<"Item"> | boolean
@@ -375,7 +371,7 @@ export type ItemCreateInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -394,7 +390,7 @@ export type ItemUncheckedCreateInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -410,7 +406,7 @@ export type ItemUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -429,7 +425,7 @@ export type ItemUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -447,7 +443,7 @@ export type ItemCreateManyInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -461,7 +457,7 @@ export type ItemUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -477,7 +473,7 @@ export type ItemUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -496,6 +492,14 @@ export type ItemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
@@ -503,7 +507,7 @@ export type ItemCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   conditionNotes?: Prisma.SortOrder
   replacementValue?: Prisma.SortOrder
-  photoUrl?: Prisma.SortOrder
+  imagePublicIds?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
@@ -524,7 +528,6 @@ export type ItemMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   conditionNotes?: Prisma.SortOrder
   replacementValue?: Prisma.SortOrder
-  photoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
@@ -540,7 +543,6 @@ export type ItemMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   conditionNotes?: Prisma.SortOrder
   replacementValue?: Prisma.SortOrder
-  photoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
@@ -601,6 +603,15 @@ export type ItemUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.ItemScalarWhereInput | Prisma.ItemScalarWhereInput[]
 }
 
+export type ItemCreateimagePublicIdsInput = {
+  set: string[]
+}
+
+export type ItemUpdateimagePublicIdsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
@@ -646,7 +657,7 @@ export type ItemCreateWithoutOwnerInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -663,7 +674,7 @@ export type ItemUncheckedCreateWithoutOwnerInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -710,7 +721,7 @@ export type ItemScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Item"> | string | null
   conditionNotes?: Prisma.StringNullableFilter<"Item"> | string | null
   replacementValue?: Prisma.StringNullableFilter<"Item"> | string | null
-  photoUrl?: Prisma.StringNullableFilter<"Item"> | string | null
+  imagePublicIds?: Prisma.StringNullableListFilter<"Item">
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   isArchived?: Prisma.BoolFilter<"Item"> | boolean
@@ -724,7 +735,7 @@ export type ItemCreateWithoutItemVisibilitiesInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -742,7 +753,7 @@ export type ItemUncheckedCreateWithoutItemVisibilitiesInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -773,7 +784,7 @@ export type ItemUpdateWithoutItemVisibilitiesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -791,7 +802,7 @@ export type ItemUncheckedUpdateWithoutItemVisibilitiesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -806,7 +817,7 @@ export type ItemCreateWithoutReservationsInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -824,7 +835,7 @@ export type ItemUncheckedCreateWithoutReservationsInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -855,7 +866,7 @@ export type ItemUpdateWithoutReservationsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -873,7 +884,7 @@ export type ItemUncheckedUpdateWithoutReservationsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -889,7 +900,7 @@ export type ItemCreateManyOwnerInput = {
   description?: string | null
   conditionNotes?: string | null
   replacementValue?: string | null
-  photoUrl?: string | null
+  imagePublicIds?: Prisma.ItemCreateimagePublicIdsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   isArchived?: boolean
@@ -903,7 +914,7 @@ export type ItemUpdateWithoutOwnerInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -920,7 +931,7 @@ export type ItemUncheckedUpdateWithoutOwnerInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -937,7 +948,7 @@ export type ItemUncheckedUpdateManyWithoutOwnerInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacementValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicIds?: Prisma.ItemUpdateimagePublicIdsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -993,7 +1004,7 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   description?: boolean
   conditionNotes?: boolean
   replacementValue?: boolean
-  photoUrl?: boolean
+  imagePublicIds?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isArchived?: boolean
@@ -1013,7 +1024,7 @@ export type ItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   conditionNotes?: boolean
   replacementValue?: boolean
-  photoUrl?: boolean
+  imagePublicIds?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isArchived?: boolean
@@ -1030,7 +1041,7 @@ export type ItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   conditionNotes?: boolean
   replacementValue?: boolean
-  photoUrl?: boolean
+  imagePublicIds?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isArchived?: boolean
@@ -1047,7 +1058,7 @@ export type ItemSelectScalar = {
   description?: boolean
   conditionNotes?: boolean
   replacementValue?: boolean
-  photoUrl?: boolean
+  imagePublicIds?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isArchived?: boolean
@@ -1056,7 +1067,7 @@ export type ItemSelectScalar = {
   maxLoan?: boolean
 }
 
-export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "conditionNotes" | "replacementValue" | "photoUrl" | "createdAt" | "updatedAt" | "isArchived" | "archivedAt" | "category" | "maxLoan", ExtArgs["result"]["item"]>
+export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "conditionNotes" | "replacementValue" | "imagePublicIds" | "createdAt" | "updatedAt" | "isArchived" | "archivedAt" | "category" | "maxLoan", ExtArgs["result"]["item"]>
 export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   itemVisibilities?: boolean | Prisma.Item$itemVisibilitiesArgs<ExtArgs>
@@ -1084,7 +1095,7 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     description: string | null
     conditionNotes: string | null
     replacementValue: string | null
-    photoUrl: string | null
+    imagePublicIds: string[]
     createdAt: Date
     updatedAt: Date
     isArchived: boolean
@@ -1523,7 +1534,7 @@ export interface ItemFieldRefs {
   readonly description: Prisma.FieldRef<"Item", 'String'>
   readonly conditionNotes: Prisma.FieldRef<"Item", 'String'>
   readonly replacementValue: Prisma.FieldRef<"Item", 'String'>
-  readonly photoUrl: Prisma.FieldRef<"Item", 'String'>
+  readonly imagePublicIds: Prisma.FieldRef<"Item", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"Item", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Item", 'DateTime'>
   readonly isArchived: Prisma.FieldRef<"Item", 'Boolean'>

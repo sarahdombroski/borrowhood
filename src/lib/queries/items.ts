@@ -1,5 +1,7 @@
 import "server-only";
-import { ForbiddenError, NotFoundError } from "../errors";
+import { v2 as cloudinary } from "cloudinary";
+import { ConflictError, ForbiddenError, NotFoundError } from "../errors";
+import { isItemPhotoForUser } from "../item-photos";
 import { prisma, requireItemOwner, requireMember, requireVisibleItem, visibleToUser } from "../prisma";
 import { CreateItemInput, ReserveInput, ReserveResult, UpdateItemInput } from "../validation/items";
 import { z } from "zod";
@@ -74,7 +76,8 @@ export async function createItemQuery(userId: string, data: CreateItemInput) {
       description: data.description,
       conditionNotes: data.conditionNotes,
       replacementValue: data.replacementValue,
-      category: data.category
+      category: data.category,
+      imagePublicIds: data.photoPublicIds
     }
   });
   return item;
@@ -89,6 +92,7 @@ export async function updateItemQuery(userId: string, itemId: number, data: Upda
       ...(data.conditionNotes !== undefined && { conditionNotes: data.conditionNotes }),
       ...(data.category !== undefined && { category: data.category }),
       ...(data.replacementValue !== undefined && { replacementValue: data.replacementValue }),
+      ...(data.photoPublicIds !== undefined && { imagePublicIds: data.photoPublicIds }),
     },
   });
   if (count === 0) throw new NotFoundError();
@@ -262,4 +266,21 @@ export async function getNextReservationQuery(userId: string, itemId: number) {
   return `${reservation?.startDate.toLocaleDateString()} to ${reservation?.endDate.toLocaleDateString()}`;
 }
 
-// setItemPhotoKey(userId, itemId, key)
+export async function removePhotoFromItemQuery(userId: string, itemId: number, publicId: string) {
+  const item = await requireItemOwner(userId, itemId);
+  if (!item.imagePublicIds.includes(publicId)) throw new NotFoundError("Photo not found");
+
+  const { count } = await prisma.item.updateMany({
+    where: { id: itemId, ownerId: userId, imagePublicIds: { equals: item.imagePublicIds } },
+    data: { imagePublicIds: item.imagePublicIds.filter((id) => id !== publicId) },
+  });
+  if (count === 0) throw new ConflictError();
+
+  if (isItemPhotoForUser(publicId, userId)) {
+    const reference = await prisma.item.findFirst({
+      where: { imagePublicIds: { has: publicId } },
+      select: { id: true },
+    });
+    if (!reference) await cloudinary.uploader.destroy(publicId, { invalidate: true });
+  }
+}

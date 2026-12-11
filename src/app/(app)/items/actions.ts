@@ -1,11 +1,19 @@
 "use server";
 
-import { archiveItemQuery, blackOutItemQuery, createItemQuery, getCurrentAvailabilityQuery, getGroupsItemIsSharedWithQuery, getItemByIdQuery, getMyItemsQuery, getNextReservationQuery, getReservedDaysQuery, getVisibleItemsQuery, reserveItemQuery, setItemVisibilityQuery, unarchiveItemQuery, updateItemQuery } from "@/lib/queries/items";
-import { ActionResult, toActionError } from "@/lib/errors";
+import { archiveItemQuery, blackOutItemQuery, createItemQuery, getCurrentAvailabilityQuery, getGroupsItemIsSharedWithQuery, getItemByIdQuery, getMyItemsQuery, getNextReservationQuery, getReservedDaysQuery, getVisibleItemsQuery, removePhotoFromItemQuery, reserveItemQuery, setItemVisibilityQuery, unarchiveItemQuery, updateItemQuery } from "@/lib/queries/items";
+import { ActionResult, toActionError, ValidationError } from "@/lib/errors";
+import { isItemPhotoForUser } from "@/lib/item-photos";
 import { requireUser } from "@/lib/session";
 import { createItemSchema, ReserveInput, ReserveResult, updateItemSchema } from "@/lib/validation/items";
 import { idSchema, idsSchema, itemFilters, itemFiltersSchema } from "@/lib/validation/schemas";
 import { revalidatePath } from "next/cache";
+import z from "zod";
+
+function validateItemPhotoOwner(photoIds: string[], userId: string) {
+  if (photoIds.some((id) => !isItemPhotoForUser(id, userId))) {
+    throw new ValidationError({ photoPublicIds: ["Upload the photos from your account."] }, "Invalid item photos");
+  }
+}
 
 export async function getItemById(itemId: number) {
   const id = idSchema.parse(itemId);
@@ -29,8 +37,12 @@ export async function getVisibleItems(groupId: number, filters: itemFilters={}) 
 export async function createItem(formData: FormData): Promise<ActionResult<{ id: number }>> {
   try {
     const user = await requireUser();
-    const parsed = createItemSchema.safeParse(Object.fromEntries(formData));
+    const parsed = createItemSchema.safeParse({
+      ...Object.fromEntries(formData),
+      photoPublicIds: formData.getAll("photoPublicIds")
+    });
     if (!parsed.success) throw new Error(parsed.error.issues[0].message);
+    validateItemPhotoOwner(parsed.data.photoPublicIds, user.id);
     const item = await createItemQuery(user.id, parsed.data);
     return { ok: true, data: { id: item.id } };
   } catch (error) {
@@ -41,8 +53,12 @@ export async function createItem(formData: FormData): Promise<ActionResult<{ id:
 export async function updateItem(itemId: number, formData: FormData) {
   const user = await requireUser();
 
-  const parsed = updateItemSchema.safeParse(Object.fromEntries(formData));
+  const parsed = updateItemSchema.safeParse({
+    ...Object.fromEntries(formData),
+    photoPublicIds: formData.has("photoPublicIds") ? formData.getAll("photoPublicIds") : undefined,
+  });
   if (!parsed.success) throw new Error(parsed.error.issues[0].message);
+  if (parsed.data.photoPublicIds) validateItemPhotoOwner(parsed.data.photoPublicIds, user.id);
 
   return await updateItemQuery(user.id, itemId, parsed.data, parsed.data.expectedUpdatedAt);
 }
@@ -125,8 +141,10 @@ export async function getNextReservation(itemId: number) {
   return await getNextReservationQuery(user.id, id);
 }
 
-// requestPhotoUploadAction(itemId)
-  // owner check, returns signed upload url and key
-
-// confirmPhotoUploadAction(itemId, key)
-  // verifies upload, saves photo_key, deletes old photo
+export async function removePhotoFromItem(itemId: number, publicId: string) {
+  const id = idSchema.parse(itemId);
+  const user = await requireUser();
+  const pid = z.string().min(1).parse(publicId);
+  await removePhotoFromItemQuery(user.id, id, pid);
+  revalidatePath(`/items/${id}`);
+}
