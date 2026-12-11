@@ -28,6 +28,7 @@ model User {
   accounts              Account[]
   notifications         Notification[]
   pushSubscriptions     Push_Subscriptions[]
+  joinGroups            JoinGroup[]
 
   @@map("user")
 }
@@ -41,6 +42,7 @@ model Group {
   updatedAt        DateTime         @updatedAt
   memberships      Membership[]
   itemVisibilities ItemVisibility[]
+  joinGroups       JoinGroup[]
 }
 
 model Membership {
@@ -51,6 +53,17 @@ model Membership {
   group    Group    @relation(fields: [groupId], references: [id])
   joinedAt DateTime @default(now())
   role     Role     @default(MEMBER)
+
+  @@unique([userId, groupId])
+}
+
+model JoinGroup {
+  id      Int        @id @default(autoincrement())
+  userId  String
+  user    User       @relation(fields: [userId], references: [id])
+  groupId Int
+  group   Group      @relation(fields: [groupId], references: [id])
+  status  JoinStatus @default(PENDING)
 
   @@unique([userId, groupId])
 }
@@ -222,4 +235,10 @@ enum NotificationStatus {
   PENDING
   SENT
   FAILED
+}
+
+enum JoinStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }

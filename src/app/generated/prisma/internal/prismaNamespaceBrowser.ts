@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   Group: 'Group',
   Membership: 'Membership',
+  JoinGroup: 'JoinGroup',
   Item: 'Item',
   ItemVisibility: 'ItemVisibility',
   Reservation: 'Reservation',
@@ -115,6 +116,16 @@ export const MembershipScalarFieldEnum = {
 } as const
 
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
+
+
+export const JoinGroupScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  groupId: 'groupId',
+  status: 'status'
+} as const
+
+export type JoinGroupScalarFieldEnum = (typeof JoinGroupScalarFieldEnum)[keyof typeof JoinGroupScalarFieldEnum]
 
 
 export const ItemScalarFieldEnum = {

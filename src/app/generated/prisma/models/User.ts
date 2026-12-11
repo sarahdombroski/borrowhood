@@ -206,6 +206,7 @@ export type UserWhereInput = {
   accounts?: Prisma.AccountListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   pushSubscriptions?: Prisma.Push_SubscriptionsListRelationFilter
+  joinGroups?: Prisma.JoinGroupListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -224,6 +225,7 @@ export type UserOrderByWithRelationInput = {
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   pushSubscriptions?: Prisma.Push_SubscriptionsOrderByRelationAggregateInput
+  joinGroups?: Prisma.JoinGroupOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -245,6 +247,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   accounts?: Prisma.AccountListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   pushSubscriptions?: Prisma.Push_SubscriptionsListRelationFilter
+  joinGroups?: Prisma.JoinGroupListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -289,6 +292,7 @@ export type UserCreateInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -307,6 +311,7 @@ export type UserUncheckedCreateInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -325,6 +330,7 @@ export type UserUpdateInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -343,6 +349,7 @@ export type UserUncheckedUpdateInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -443,6 +450,20 @@ export type UserUpdateOneRequiredWithoutMembershipsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutMembershipsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipsInput, Prisma.UserUpdateWithoutMembershipsInput>, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
+}
+
+export type UserCreateNestedOneWithoutJoinGroupsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJoinGroupsInput, Prisma.UserUncheckedCreateWithoutJoinGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJoinGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutJoinGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJoinGroupsInput, Prisma.UserUncheckedCreateWithoutJoinGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJoinGroupsInput
+  upsert?: Prisma.UserUpsertWithoutJoinGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutJoinGroupsInput, Prisma.UserUpdateWithoutJoinGroupsInput>, Prisma.UserUncheckedUpdateWithoutJoinGroupsInput>
 }
 
 export type UserCreateNestedOneWithoutItemsInput = {
@@ -560,6 +581,7 @@ export type UserCreateWithoutMembershipsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -577,6 +599,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -610,6 +633,7 @@ export type UserUpdateWithoutMembershipsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -620,6 +644,95 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.ItemUncheckedUpdateManyWithoutOwnerNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutBorrowerNestedInput
+  preemptedReservations?: Prisma.ReservationUncheckedUpdateManyWithoutPreemptedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutJoinGroupsInput = {
+  id: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  items?: Prisma.ItemCreateNestedManyWithoutOwnerInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutBorrowerInput
+  preemptedReservations?: Prisma.ReservationCreateNestedManyWithoutPreemptedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutJoinGroupsInput = {
+  id: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  items?: Prisma.ItemUncheckedCreateNestedManyWithoutOwnerInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutBorrowerInput
+  preemptedReservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutPreemptedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutJoinGroupsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutJoinGroupsInput, Prisma.UserUncheckedCreateWithoutJoinGroupsInput>
+}
+
+export type UserUpsertWithoutJoinGroupsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutJoinGroupsInput, Prisma.UserUncheckedUpdateWithoutJoinGroupsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutJoinGroupsInput, Prisma.UserUncheckedCreateWithoutJoinGroupsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutJoinGroupsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutJoinGroupsInput, Prisma.UserUncheckedUpdateWithoutJoinGroupsInput>
+}
+
+export type UserUpdateWithoutJoinGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  items?: Prisma.ItemUpdateManyWithoutOwnerNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutBorrowerNestedInput
+  preemptedReservations?: Prisma.ReservationUpdateManyWithoutPreemptedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutJoinGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   items?: Prisma.ItemUncheckedUpdateManyWithoutOwnerNestedInput
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutBorrowerNestedInput
   preemptedReservations?: Prisma.ReservationUncheckedUpdateManyWithoutPreemptedByNestedInput
@@ -644,6 +757,7 @@ export type UserCreateWithoutItemsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutItemsInput = {
@@ -661,6 +775,7 @@ export type UserUncheckedCreateWithoutItemsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutItemsInput = {
@@ -694,6 +809,7 @@ export type UserUpdateWithoutItemsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutItemsInput = {
@@ -711,6 +827,7 @@ export type UserUncheckedUpdateWithoutItemsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReservationsInput = {
@@ -728,6 +845,7 @@ export type UserCreateWithoutReservationsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReservationsInput = {
@@ -745,6 +863,7 @@ export type UserUncheckedCreateWithoutReservationsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReservationsInput = {
@@ -767,6 +886,7 @@ export type UserCreateWithoutPreemptedReservationsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPreemptedReservationsInput = {
@@ -784,6 +904,7 @@ export type UserUncheckedCreateWithoutPreemptedReservationsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPreemptedReservationsInput = {
@@ -817,6 +938,7 @@ export type UserUpdateWithoutReservationsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReservationsInput = {
@@ -834,6 +956,7 @@ export type UserUncheckedUpdateWithoutReservationsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutPreemptedReservationsInput = {
@@ -862,6 +985,7 @@ export type UserUpdateWithoutPreemptedReservationsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPreemptedReservationsInput = {
@@ -879,6 +1003,7 @@ export type UserUncheckedUpdateWithoutPreemptedReservationsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -896,6 +1021,7 @@ export type UserCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -913,6 +1039,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -946,6 +1073,7 @@ export type UserUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -963,6 +1091,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -980,6 +1109,7 @@ export type UserCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -997,6 +1127,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1030,6 +1161,7 @@ export type UserUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1047,6 +1179,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1064,6 +1197,7 @@ export type UserCreateWithoutNotificationsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   pushSubscriptions?: Prisma.Push_SubscriptionsCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -1081,6 +1215,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedCreateNestedManyWithoutUserInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1114,6 +1249,7 @@ export type UserUpdateWithoutNotificationsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1131,6 +1267,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   pushSubscriptions?: Prisma.Push_SubscriptionsUncheckedUpdateManyWithoutUserNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPushSubscriptionsInput = {
@@ -1148,6 +1285,7 @@ export type UserCreateWithoutPushSubscriptionsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -1165,6 +1303,7 @@ export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -1198,6 +1337,7 @@ export type UserUpdateWithoutPushSubscriptionsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -1215,6 +1355,7 @@ export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1231,6 +1372,7 @@ export type UserCountOutputType = {
   accounts: number
   notifications: number
   pushSubscriptions: number
+  joinGroups: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1242,6 +1384,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
+  joinGroups?: boolean | UserCountOutputTypeCountJoinGroupsArgs
 }
 
 /**
@@ -1310,6 +1453,13 @@ export type UserCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtim
   where?: Prisma.Push_SubscriptionsWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountJoinGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JoinGroupWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1327,6 +1477,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
+  joinGroups?: boolean | Prisma.User$joinGroupsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1370,6 +1521,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
+  joinGroups?: boolean | Prisma.User$joinGroupsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1386,6 +1538,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     accounts: Prisma.$AccountPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     pushSubscriptions: Prisma.$Push_SubscriptionsPayload<ExtArgs>[]
+    joinGroups: Prisma.$JoinGroupPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1797,6 +1950,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pushSubscriptions<T extends Prisma.User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Push_SubscriptionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  joinGroups<T extends Prisma.User$joinGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$joinGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JoinGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2415,6 +2569,30 @@ export type User$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.Push_SubscriptionsScalarFieldEnum | Prisma.Push_SubscriptionsScalarFieldEnum[]
+}
+
+/**
+ * User.joinGroups
+ */
+export type User$joinGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JoinGroup
+   */
+  select?: Prisma.JoinGroupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JoinGroup
+   */
+  omit?: Prisma.JoinGroupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JoinGroupInclude<ExtArgs> | null
+  where?: Prisma.JoinGroupWhereInput
+  orderBy?: Prisma.JoinGroupOrderByWithRelationInput | Prisma.JoinGroupOrderByWithRelationInput[]
+  cursor?: Prisma.JoinGroupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JoinGroupScalarFieldEnum | Prisma.JoinGroupScalarFieldEnum[]
 }
 
 /**

@@ -230,6 +230,7 @@ export type GroupWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
   itemVisibilities?: Prisma.ItemVisibilityListRelationFilter
+  joinGroups?: Prisma.JoinGroupListRelationFilter
 }
 
 export type GroupOrderByWithRelationInput = {
@@ -241,6 +242,7 @@ export type GroupOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   itemVisibilities?: Prisma.ItemVisibilityOrderByRelationAggregateInput
+  joinGroups?: Prisma.JoinGroupOrderByRelationAggregateInput
 }
 
 export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +257,7 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
   itemVisibilities?: Prisma.ItemVisibilityListRelationFilter
+  joinGroups?: Prisma.JoinGroupListRelationFilter
 }, "id" | "joinCode">
 
 export type GroupOrderByWithAggregationInput = {
@@ -291,6 +294,7 @@ export type GroupCreateInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutGroupInput
   itemVisibilities?: Prisma.ItemVisibilityCreateNestedManyWithoutGroupInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateInput = {
@@ -302,6 +306,7 @@ export type GroupUncheckedCreateInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutGroupInput
   itemVisibilities?: Prisma.ItemVisibilityUncheckedCreateNestedManyWithoutGroupInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUpdateInput = {
@@ -312,6 +317,7 @@ export type GroupUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutGroupNestedInput
   itemVisibilities?: Prisma.ItemVisibilityUpdateManyWithoutGroupNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateInput = {
@@ -323,6 +329,7 @@ export type GroupUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutGroupNestedInput
   itemVisibilities?: Prisma.ItemVisibilityUncheckedUpdateManyWithoutGroupNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateManyInput = {
@@ -415,6 +422,20 @@ export type GroupUpdateOneRequiredWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutMembershipsInput, Prisma.GroupUpdateWithoutMembershipsInput>, Prisma.GroupUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type GroupCreateNestedOneWithoutJoinGroupsInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutJoinGroupsInput, Prisma.GroupUncheckedCreateWithoutJoinGroupsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutJoinGroupsInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutJoinGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutJoinGroupsInput, Prisma.GroupUncheckedCreateWithoutJoinGroupsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutJoinGroupsInput
+  upsert?: Prisma.GroupUpsertWithoutJoinGroupsInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutJoinGroupsInput, Prisma.GroupUpdateWithoutJoinGroupsInput>, Prisma.GroupUncheckedUpdateWithoutJoinGroupsInput>
+}
+
 export type GroupCreateNestedOneWithoutItemVisibilitiesInput = {
   create?: Prisma.XOR<Prisma.GroupCreateWithoutItemVisibilitiesInput, Prisma.GroupUncheckedCreateWithoutItemVisibilitiesInput>
   connectOrCreate?: Prisma.GroupCreateOrConnectWithoutItemVisibilitiesInput
@@ -436,6 +457,7 @@ export type GroupCreateWithoutMembershipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   itemVisibilities?: Prisma.ItemVisibilityCreateNestedManyWithoutGroupInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutMembershipsInput = {
@@ -446,6 +468,7 @@ export type GroupUncheckedCreateWithoutMembershipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   itemVisibilities?: Prisma.ItemVisibilityUncheckedCreateNestedManyWithoutGroupInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutMembershipsInput = {
@@ -471,6 +494,7 @@ export type GroupUpdateWithoutMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   itemVisibilities?: Prisma.ItemVisibilityUpdateManyWithoutGroupNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutMembershipsInput = {
@@ -481,6 +505,65 @@ export type GroupUncheckedUpdateWithoutMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   itemVisibilities?: Prisma.ItemVisibilityUncheckedUpdateManyWithoutGroupNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutJoinGroupsInput = {
+  name: string
+  description?: string | null
+  joinCode: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutGroupInput
+  itemVisibilities?: Prisma.ItemVisibilityCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutJoinGroupsInput = {
+  id?: number
+  name: string
+  description?: string | null
+  joinCode: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutGroupInput
+  itemVisibilities?: Prisma.ItemVisibilityUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutJoinGroupsInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutJoinGroupsInput, Prisma.GroupUncheckedCreateWithoutJoinGroupsInput>
+}
+
+export type GroupUpsertWithoutJoinGroupsInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutJoinGroupsInput, Prisma.GroupUncheckedUpdateWithoutJoinGroupsInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutJoinGroupsInput, Prisma.GroupUncheckedCreateWithoutJoinGroupsInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutJoinGroupsInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutJoinGroupsInput, Prisma.GroupUncheckedUpdateWithoutJoinGroupsInput>
+}
+
+export type GroupUpdateWithoutJoinGroupsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutGroupNestedInput
+  itemVisibilities?: Prisma.ItemVisibilityUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutJoinGroupsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutGroupNestedInput
+  itemVisibilities?: Prisma.ItemVisibilityUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutItemVisibilitiesInput = {
@@ -490,6 +573,7 @@ export type GroupCreateWithoutItemVisibilitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutGroupInput
+  joinGroups?: Prisma.JoinGroupCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutItemVisibilitiesInput = {
@@ -500,6 +584,7 @@ export type GroupUncheckedCreateWithoutItemVisibilitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutGroupInput
+  joinGroups?: Prisma.JoinGroupUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutItemVisibilitiesInput = {
@@ -525,6 +610,7 @@ export type GroupUpdateWithoutItemVisibilitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutGroupNestedInput
+  joinGroups?: Prisma.JoinGroupUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutItemVisibilitiesInput = {
@@ -535,6 +621,7 @@ export type GroupUncheckedUpdateWithoutItemVisibilitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutGroupNestedInput
+  joinGroups?: Prisma.JoinGroupUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 
@@ -545,11 +632,13 @@ export type GroupUncheckedUpdateWithoutItemVisibilitiesInput = {
 export type GroupCountOutputType = {
   memberships: number
   itemVisibilities: number
+  joinGroups: number
 }
 
 export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | GroupCountOutputTypeCountMembershipsArgs
   itemVisibilities?: boolean | GroupCountOutputTypeCountItemVisibilitiesArgs
+  joinGroups?: boolean | GroupCountOutputTypeCountJoinGroupsArgs
 }
 
 /**
@@ -576,6 +665,13 @@ export type GroupCountOutputTypeCountItemVisibilitiesArgs<ExtArgs extends runtim
   where?: Prisma.ItemVisibilityWhereInput
 }
 
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountJoinGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JoinGroupWhereInput
+}
+
 
 export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -586,6 +682,7 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   memberships?: boolean | Prisma.Group$membershipsArgs<ExtArgs>
   itemVisibilities?: boolean | Prisma.Group$itemVisibilitiesArgs<ExtArgs>
+  joinGroups?: boolean | Prisma.Group$joinGroupsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["group"]>
 
@@ -620,6 +717,7 @@ export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.Group$membershipsArgs<ExtArgs>
   itemVisibilities?: boolean | Prisma.Group$itemVisibilitiesArgs<ExtArgs>
+  joinGroups?: boolean | Prisma.Group$joinGroupsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GroupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -630,6 +728,7 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     itemVisibilities: Prisma.$ItemVisibilityPayload<ExtArgs>[]
+    joinGroups: Prisma.$JoinGroupPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1034,6 +1133,7 @@ export interface Prisma__GroupClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   memberships<T extends Prisma.Group$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   itemVisibilities<T extends Prisma.Group$itemVisibilitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$itemVisibilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ItemVisibilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  joinGroups<T extends Prisma.Group$joinGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$joinGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JoinGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1507,6 +1607,30 @@ export type Group$itemVisibilitiesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ItemVisibilityScalarFieldEnum | Prisma.ItemVisibilityScalarFieldEnum[]
+}
+
+/**
+ * Group.joinGroups
+ */
+export type Group$joinGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JoinGroup
+   */
+  select?: Prisma.JoinGroupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JoinGroup
+   */
+  omit?: Prisma.JoinGroupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JoinGroupInclude<ExtArgs> | null
+  where?: Prisma.JoinGroupWhereInput
+  orderBy?: Prisma.JoinGroupOrderByWithRelationInput | Prisma.JoinGroupOrderByWithRelationInput[]
+  cursor?: Prisma.JoinGroupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JoinGroupScalarFieldEnum | Prisma.JoinGroupScalarFieldEnum[]
 }
 
 /**

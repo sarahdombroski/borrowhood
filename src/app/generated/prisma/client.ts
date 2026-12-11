@@ -57,6 +57,11 @@ export type Group = Prisma.GroupModel
  */
 export type Membership = Prisma.MembershipModel
 /**
+ * Model JoinGroup
+ * 
+ */
+export type JoinGroup = Prisma.JoinGroupModel
+/**
  * Model Item
  * 
  */

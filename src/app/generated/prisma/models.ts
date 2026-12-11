@@ -11,6 +11,7 @@
 export type * from './models/User'
 export type * from './models/Group'
 export type * from './models/Membership'
+export type * from './models/JoinGroup'
 export type * from './models/Item'
 export type * from './models/ItemVisibility'
 export type * from './models/Reservation'

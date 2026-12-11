@@ -400,6 +400,7 @@ export const ModelName = {
   User: 'User',
   Group: 'Group',
   Membership: 'Membership',
+  JoinGroup: 'JoinGroup',
   Item: 'Item',
   ItemVisibility: 'ItemVisibility',
   Reservation: 'Reservation',
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "group" | "membership" | "item" | "itemVisibility" | "reservation" | "session" | "account" | "verification" | "notification" | "push_Subscriptions" | "notificationJobs"
+    modelProps: "user" | "group" | "membership" | "joinGroup" | "item" | "itemVisibility" | "reservation" | "session" | "account" | "verification" | "notification" | "push_Subscriptions" | "notificationJobs"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -647,6 +648,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MembershipCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MembershipCountAggregateOutputType> | number
+        }
+      }
+    }
+    JoinGroup: {
+      payload: Prisma.$JoinGroupPayload<ExtArgs>
+      fields: Prisma.JoinGroupFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JoinGroupFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JoinGroupFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>
+        }
+        findFirst: {
+          args: Prisma.JoinGroupFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JoinGroupFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>
+        }
+        findMany: {
+          args: Prisma.JoinGroupFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>[]
+        }
+        create: {
+          args: Prisma.JoinGroupCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>
+        }
+        createMany: {
+          args: Prisma.JoinGroupCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.JoinGroupCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>[]
+        }
+        delete: {
+          args: Prisma.JoinGroupDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>
+        }
+        update: {
+          args: Prisma.JoinGroupUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>
+        }
+        deleteMany: {
+          args: Prisma.JoinGroupDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JoinGroupUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JoinGroupUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>[]
+        }
+        upsert: {
+          args: Prisma.JoinGroupUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JoinGroupPayload>
+        }
+        aggregate: {
+          args: Prisma.JoinGroupAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJoinGroup>
+        }
+        groupBy: {
+          args: Prisma.JoinGroupGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JoinGroupGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JoinGroupCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JoinGroupCountAggregateOutputType> | number
         }
       }
     }
@@ -1391,6 +1466,16 @@ export const MembershipScalarFieldEnum = {
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
 
 
+export const JoinGroupScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  groupId: 'groupId',
+  status: 'status'
+} as const
+
+export type JoinGroupScalarFieldEnum = (typeof JoinGroupScalarFieldEnum)[keyof typeof JoinGroupScalarFieldEnum]
+
+
 export const ItemScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
@@ -1631,6 +1716,20 @@ export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'JoinStatus'
+ */
+export type EnumJoinStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JoinStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'JoinStatus[]'
+ */
+export type ListEnumJoinStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JoinStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Status'
  */
 export type EnumStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Status'>
@@ -1853,6 +1952,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   group?: Prisma.GroupOmit
   membership?: Prisma.MembershipOmit
+  joinGroup?: Prisma.JoinGroupOmit
   item?: Prisma.ItemOmit
   itemVisibility?: Prisma.ItemVisibilityOmit
   reservation?: Prisma.ReservationOmit
