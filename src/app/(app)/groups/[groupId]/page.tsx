@@ -10,6 +10,7 @@ import { idParamSchema } from "@/lib/validation/schemas";
 import { ItemFilterBar } from "../../reservations/components/ItemFilterBar";
 import ApproveRequestButton from "../components/ApproveRequestButton";
 import DenyRequestButton from "../components/DenyRequestButton";
+import RemoveMemberButton from "../components/RemoveMemberButton";
 
 export default async function GroupPage({ 
     params, 
@@ -29,7 +30,9 @@ export default async function GroupPage({
   const membership = await requireMember(user.id, groupId);
   const items = await getVisibleItems(group.id, filters);
   const members = await getGroupMembers(groupId);
-  const approvals = await getApprovals(groupId);
+  let approvals;
+  if (membership.role === "ADMIN")
+    approvals = await getApprovals(groupId);
 
   return (
     <>
@@ -51,23 +54,32 @@ export default async function GroupPage({
                 <p>{member.user.name}</p>
                 <p>{member.role}</p>
               </div>
-              <p className="text-right">{member.user.email}</p>
+              <div className="flex justify-between">
+                {member.role !== "ADMIN" && membership.role === "ADMIN" && (
+                  <RemoveMemberButton groupId={groupId} groupName={group.name} memberName={member.user.name} memberId={member.user.id} />
+                )}
+                <p className="text-right">{member.user.email}</p>
+              </div>
             </li>
           ))}
 
-          <h2 className="text-center">Requesters</h2>
-          {approvals.map((member) => (
-            <li key={member.id} className="md:grid grid-cols-[1fr_1fr] items_center">
-              <div className="flex justify-between">
-                <p>{member.user.name}</p>
-                <div>
-                  <DenyRequestButton requesterId={member.user.id} groupId={groupId} requesterName={member.user.name} />
-                  <ApproveRequestButton requesterId={member.user.id} groupId={groupId} requesterName={member.user.name} />
-                </div>
-              </div>
-              <p className="text-right">{member.user.email}</p>
-            </li>
-          ))}
+          {membership.role === "ADMIN" && (
+            <>
+              <h2 className="text-center">Requesters</h2>
+              {approvals?.map((member) => (
+                <li key={member.id} className="md:grid grid-cols-[1fr_1fr] items_center">
+                  <div className="flex justify-between">
+                    <p>{member.user.name}</p>
+                    <div>
+                      <DenyRequestButton requesterId={member.user.id} groupId={groupId} requesterName={member.user.name} />
+                      <ApproveRequestButton requesterId={member.user.id} groupId={groupId} requesterName={member.user.name} />
+                    </div>
+                  </div>
+                  <p className="text-right">{member.user.email}</p>
+                </li>
+              ))}
+            </>
+          )}
         </ul>
         <div className="border rounded p-3 min-h-[50vh]">
           <h2 className="text-center">Items</h2>
