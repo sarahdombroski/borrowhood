@@ -2,7 +2,7 @@
 
 import { ActionResult, toActionError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
-import { canRemoveOwnerFromGroup, createGroupQuery, getGroupByIdQuery, getGroupMemberCountQuery, getGroupMemberQuery, getMyGroupsQuery, joinGroupByCode, leaveGroupQuery } from "@/lib/queries/groups";
+import { acceptJoinRequestQuery, canRemoveOwnerFromGroup, createGroupQuery, denyJoinRequestQuery, getApprovalsQuery, getGroupByIdQuery, getGroupMemberCountQuery, getGroupMemberQuery, getMyGroupsQuery, joinGroupByCode, leaveGroupQuery, removeMemberQuery } from "@/lib/queries/groups";
 import { requireUser } from "@/lib/session";
 import { descriptionSchema, idSchema, joinCodeSchema, nameSchema } from "@/lib/validation/schemas";
 import { redirect } from "next/navigation";
@@ -44,9 +44,17 @@ export async function joinGroup(formData: FormData) {
 
   const code = joinCodeSchema.parse(Number(formData.get("joinCode") ?? ""));
 
-  const groupId = await joinGroupByCode(user.id, code);
-  if (!groupId) return;
-  redirect(`/groups/${groupId}`);
+  await joinGroupByCode(user.id, code);
+  redirect(`/groups`);
+}
+
+export async function acceptJoinRequest(requesterId: string, groupId: number, accepted: boolean) {
+  const user = await requireUser();
+  if (accepted) {
+    return await acceptJoinRequestQuery(user.id, requesterId, groupId);
+  } else {
+    return await denyJoinRequestQuery(user.id, requesterId, groupId);
+  }
 }
 
 export async function leaveGroup(groupId: number) {
@@ -79,4 +87,16 @@ export async function getGroupMembers(groupId: number) {
   const id = idSchema.parse(groupId)
   const user = await requireUser();
   return await getGroupMemberQuery(id, user.id);
+}
+
+export async function getApprovals(groupId: number) {
+  const id = idSchema.parse(groupId);
+  const user = await requireUser();
+  return await getApprovalsQuery(user.id, id);
+}
+
+export async function removeMember(groupId: number, removalId: string) {
+  const id = idSchema.parse(groupId)
+  const user = await requireUser();
+  return await removeMemberQuery(user.id, removalId, id)
 }

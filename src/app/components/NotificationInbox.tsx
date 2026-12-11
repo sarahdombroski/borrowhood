@@ -129,7 +129,7 @@ export function NotificationInbox() {
               <li key={notification.id} className="border text-sm flex">
                 <div>
                 <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
-                <p>Your reservation on {payload.itemName} from {start.toLocaleDateString()} to {end.toLocaleDateString()} has been approved. Don't forget to pick it up!</p>
+                <p>Your reservation on {payload.itemName} from {start.toLocaleDateString()} to {end.toLocaleDateString()} has been approved. Don&apos;t forget to pick it up!</p>
                 <p>{payload.message}</p>
                 </div>
                 <div>
@@ -147,7 +147,7 @@ export function NotificationInbox() {
               <li key={notification.id} className="border text-sm flex">
                 <div>
                 <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
-                <p>We're sorry, but your reservation on {payload.itemName} has been denied.</p>
+                <p>We&apos;re sorry, but your reservation on {payload.itemName} has been denied.</p>
                 <p>{payload.reason}</p>
                 </div>
                 <div>
@@ -167,7 +167,7 @@ export function NotificationInbox() {
               <li key={notification.id} className="border text-sm flex">
                 <div>
                 <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
-                <p>{payload.originalBorrower}'s reservation on {payload.itemName} from {start.toLocaleDateString()} to {end.toLocaleDateString()} has been cancelled.</p>
+                <p>{payload.originalBorrower}&apos;s reservation on {payload.itemName} from {start.toLocaleDateString()} to {end.toLocaleDateString()} has been cancelled.</p>
                 <p>{payload.reason}</p>
                 </div>
                 <div>
@@ -207,7 +207,7 @@ export function NotificationInbox() {
               <li key={notification.id} className="border text-sm flex">
                 <div>
                 <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
-                <p>Your reservation on {payload.itemName} begins at {start.toLocaleDateString()}. Don't forget to pick it up!</p>
+                <p>Your reservation on {payload.itemName} begins at {start.toLocaleDateString()}. Don&apos;t forget to pick it up!</p>
                 <p>The reservation ends on {end.toLocaleDateString()}.</p>
                 </div>
                 <div>
@@ -226,12 +226,57 @@ export function NotificationInbox() {
               <li key={notification.id} className="border text-sm flex">
                 <div>
                 <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
-                <p>Your reservation on {payload.itemName} ended on {end.toLocaleDateString()}. Please return it to it's owner.</p>
+                <p>Your reservation on {payload.itemName} ended on {end.toLocaleDateString()}. Please return it to it&apos;s owner.</p>
                 </div>
                 <div>
                   {!notification.readAt && (
                     <BellDot size={25} className="min-w-[25px]" />
                   )}
+                  <button onClick={() => handleDelete(notification.id)}><Trash size={25} className="min-w-[25px]" /></button>
+                </div>
+              </li>
+            )
+          }
+          if (notification.type === "GROUP_JOIN_REQUESTED") {
+            const payload = notification.payload as NotificationPayloads["GROUP_JOIN_REQUESTED"];
+            return (
+              <li key={notification.id} className="border text-sm flex">
+                <div>
+                  <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
+                  <p>{payload.requester} has requested to join {payload.groupName}.</p>
+                </div>
+                <div>
+                  {!notification.readAt && <BellDot size={25} className="min-w-[25px]" />}
+                  <button onClick={() => handleDelete(notification.id)}><Trash size={25} className="min-w-[25px]" /></button>
+                </div>
+              </li>
+            )
+          }
+          if (notification.type === "GROUP_JOIN_APPROVED") {
+            const payload = notification.payload as NotificationPayloads["GROUP_JOIN_APPROVED"];
+            return (
+              <li key={notification.id} className="border text-sm flex">
+                <div>
+                  <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
+                  <p>Your request to join {payload.groupName} has been approved.</p>
+                </div>
+                <div>
+                  {!notification.readAt && <BellDot size={25} className="min-w-[25px]" />}
+                  <button onClick={() => handleDelete(notification.id)}><Trash size={25} className="min-w-[25px]" /></button>
+                </div>
+              </li>
+            )
+          }
+          if (notification.type === "GROUP_JOIN_DENIED") {
+            const payload = notification.payload as NotificationPayloads["GROUP_JOIN_DENIED"];
+            return (
+              <li key={notification.id} className="border text-sm flex">
+                <div>
+                  <p>{notification.createdAt.toLocaleDateString('en-US')}</p>
+                  <p>Your request to join {payload.groupName} has been denied.</p>
+                </div>
+                <div>
+                  {!notification.readAt && <BellDot size={25} className="min-w-[25px]" />}
                   <button onClick={() => handleDelete(notification.id)}><Trash size={25} className="min-w-[25px]" /></button>
                 </div>
               </li>

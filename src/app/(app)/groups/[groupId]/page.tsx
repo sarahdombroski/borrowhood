@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { getVisibleItems } from "../../items/actions";
 import Link from "next/link";
 import LeaveGroupButton from "../components/LeaveGroupButton";
-import { getGroupById, getGroupMembers } from "../actions";
+import { getApprovals, getGroupById, getGroupMembers } from "../actions";
 import { NotFoundError } from "@/lib/errors";
 import { idParamSchema } from "@/lib/validation/schemas";
 import { ItemFilterBar } from "../../reservations/components/ItemFilterBar";
+import ApproveRequestButton from "../components/ApproveRequestButton";
+import DenyRequestButton from "../components/DenyRequestButton";
 
 export default async function GroupPage({ 
     params, 
@@ -27,6 +29,7 @@ export default async function GroupPage({
   const membership = await requireMember(user.id, groupId);
   const items = await getVisibleItems(group.id, filters);
   const members = await getGroupMembers(groupId);
+  const approvals = await getApprovals(groupId);
 
   return (
     <>
@@ -47,6 +50,20 @@ export default async function GroupPage({
               <div className="flex justify-between">
                 <p>{member.user.name}</p>
                 <p>{member.role}</p>
+              </div>
+              <p className="text-right">{member.user.email}</p>
+            </li>
+          ))}
+
+          <h2 className="text-center">Requesters</h2>
+          {approvals.map((member) => (
+            <li key={member.id} className="md:grid grid-cols-[1fr_1fr] items_center">
+              <div className="flex justify-between">
+                <p>{member.user.name}</p>
+                <div>
+                  <DenyRequestButton requesterId={member.user.id} groupId={groupId} requesterName={member.user.name} />
+                  <ApproveRequestButton requesterId={member.user.id} groupId={groupId} requesterName={member.user.name} />
+                </div>
               </div>
               <p className="text-right">{member.user.email}</p>
             </li>

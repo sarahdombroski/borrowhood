@@ -11,6 +11,14 @@ function appendOptionalMessage(message: string | null) {
   return message ? ` ${message}` : "";
 }
 
+function getNotificationUrl(notification: Notification) {
+  if (notification.type.startsWith("GROUP_JOIN_")) {
+    const payload = notification.payload as { groupId: number };
+    return `/groups/${payload.groupId}`;
+  }
+  return "/reservations";
+}
+
 function getNotificationBody(notification: Notification) {
   switch (notification.type) {
     case "EARLY_RETURN_REQUESTED": {
@@ -49,6 +57,18 @@ function getNotificationBody(notification: Notification) {
       const payload = notification.payload as NotificationPayloads["OVERDUE_NUDGE"];
       return `Your reservation on ${payload.itemName} ended on ${formatDate(payload.originalEnd)}. Please return it to it's owner.`;
     }
+    case "GROUP_JOIN_REQUESTED": {
+      const payload = notification.payload as NotificationPayloads["GROUP_JOIN_REQUESTED"];
+      return `${payload.requester} has requested to join ${payload.groupName}.`;
+    }
+    case "GROUP_JOIN_APPROVED": {
+      const payload = notification.payload as NotificationPayloads["GROUP_JOIN_APPROVED"];
+      return `Your request to join ${payload.groupName} has been approved.`;
+    }
+    case "GROUP_JOIN_DENIED": {
+      const payload = notification.payload as NotificationPayloads["GROUP_JOIN_DENIED"];
+      return `Your request to join ${payload.groupName} has been denied.`;
+    }
   }
 }
 
@@ -56,7 +76,7 @@ export async function createNotifications(
   tx: Prisma.TransactionClient,
   rows: {
     recipientId: string;
-    reservationId: number;
+    reservationId?: number;
     type: NotificationType;
     payload: Prisma.InputJsonValue;
     idempotencyKey: string;
@@ -72,7 +92,7 @@ export async function notify(notification: Notification): Promise<void> {
   await sendPushToUser(notification.recipientId, {
     title: "Borrowhood",
     body: getNotificationBody(notification),
-    url: "/reservations",
+    url: getNotificationUrl(notification),
     tag: `notification-${notification.id}`
   });
   

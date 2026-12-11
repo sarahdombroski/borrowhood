@@ -1,11 +1,12 @@
 import "server-only";
-import { prisma, requireMember } from "../prisma";
+import { prisma, requireAdmin, requireMember } from "../prisma";
+import { createNotifications, dispatchPending } from "../notify";
 import { randomInt } from 'crypto';
 
 export async function getMyGroupsQuery(userId: string) {
   const memberships = await prisma.membership.findMany({
     where: { userId: userId },
-    include: { 
+    include: {
       group: {
         select: {
           id: true,
@@ -75,28 +76,87 @@ export async function createGroupQuery(userId: string, name: string, description
 }
 
 export async function joinGroupByCode(userId: string, code: number) {
-  const group = await prisma.group.findFirst({
-    where: { joinCode: code }
-  });
-  if (!group) throw new Error("Join code doesn't link to a group");
-  
-  const isMember = await prisma.membership.findFirst({
-    where: {groupId: group.id, userId: userId}
-  })
-  if (isMember) {
-    console.log("You're already a member here.")
-    return;
-  }
-
+  let requestCreated = false;
   await prisma.$transaction(async (tx) => {
-    await tx.membership.create({ 
-      data: { 
-        role: "MEMBER", 
-        groupId: Number(group.id), 
-        userId: userId
-    }})
+    const group = await tx.group.findFirst({ where: { joinCode: code } });
+    if (!group) throw new Error("Join code doesn't link to a group");
+
+    const isMember = await tx.membership.findFirst({ where: { groupId: group.id, userId } });
+    if (isMember) return;
+
+    const existingRequest = await tx.joinGroup.findFirst({ where: { groupId: group.id, userId } });
+    if (existingRequest?.status === "PENDING" || existingRequest?.status === "APPROVED") return;
+
+    const request = existingRequest
+      ? await tx.joinGroup.update({
+          where: { userId_groupId: { userId, groupId: group.id } },
+          data: { status: "PENDING" },
+        })
+      : await tx.joinGroup.create({ data: { groupId: group.id, userId } });
+    const requester = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { name: true } });
+    const admins = await tx.membership.findMany({
+      where: { groupId: group.id, role: "ADMIN" },
+      select: { userId: true },
+    });
+
+    await createNotifications(tx, admins.map((admin) => ({
+      recipientId: admin.userId,
+      type: "GROUP_JOIN_REQUESTED" as const,
+      payload: { groupId: group.id, groupName: group.name, requester: requester.name },
+      idempotencyKey: `group-join-request:${request.id}:${admin.userId}:${Date.now()}`,
+    })));
+    requestCreated = true;
   });
-  return group.id;
+  if (requestCreated) await dispatchPending();
+}
+
+export async function acceptJoinRequestQuery(userId: string, requesterId: string, groupId: number) {
+  await requireAdmin(userId, groupId);
+  await prisma.$transaction(async (tx) => {
+    const request = await tx.joinGroup.update({
+      where: {
+        userId_groupId: {
+          userId: requesterId,
+          groupId: groupId
+        },
+      },
+      data: { status: "APPROVED" },
+      include: { group: true },
+    });
+    await tx.membership.create({
+      data: {
+        userId: requesterId,
+        groupId: groupId
+      }
+    });
+    await createNotifications(tx, [{
+      recipientId: requesterId,
+      type: "GROUP_JOIN_APPROVED",
+      payload: { groupId, groupName: request.group.name },
+      idempotencyKey: `group-join-approved:${request.id}`,
+    }]);
+  });
+  await dispatchPending();
+}
+
+export async function denyJoinRequestQuery(userId: string, requesterId: string, groupId: number) {
+  await requireAdmin(userId, groupId);
+  const request = await prisma.$transaction(async (tx) => {
+    const request = await tx.joinGroup.update({
+      where: { userId_groupId: { userId: requesterId, groupId } },
+      data: { status: "REJECTED" },
+      include: { group: true },
+    });
+    await createNotifications(tx, [{
+      recipientId: requesterId,
+      type: "GROUP_JOIN_DENIED",
+      payload: { groupId, groupName: request.group.name },
+      idempotencyKey: `group-join-denied:${request.id}:${Date.now()}`,
+    }]);
+    return request;
+  });
+  await dispatchPending();
+  return request;
 }
 
 export async function getGroupMemberCountQuery(userId: string, groupId: number) {
@@ -110,7 +170,7 @@ export async function getGroupMemberQuery(groupId: number, userId: string) {
   await requireMember(userId, groupId);
   const memberships =  await prisma.membership.findMany({
     where: { groupId: groupId },
-    include: { 
+    include: {
       user: {
         select: {
           id: true,
@@ -120,6 +180,33 @@ export async function getGroupMemberQuery(groupId: number, userId: string) {
     } }
   });
   return memberships;
+}
+
+export async function getApprovalsQuery(userId: string, groupId: number) {
+  await requireAdmin(userId, groupId);
+  return await prisma.joinGroup.findMany({
+    where: { groupId: groupId, status: "PENDING" },
+    include: {
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true
+        }
+    }}
+  });
+}
+
+export async function removeMemberQuery(userId: string, removalId: string, groupId: number) {
+  await requireAdmin(userId, groupId);
+  return await prisma.membership.delete({
+    where: {
+      userId_groupId: {
+        userId: removalId,
+        groupId: groupId
+      }
+    }
+  })
 }
 
 function generateJoinCode() {

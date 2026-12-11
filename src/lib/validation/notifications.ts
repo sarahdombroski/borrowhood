@@ -58,6 +58,22 @@ export const notificationPayloadSchemas = {
   OVERDUE_NUDGE: z.object({
     itemName: z.string(),
     originalEnd: z.string(),
+  }),
+
+  GROUP_JOIN_REQUESTED: z.object({
+    groupId: z.number(),
+    groupName: z.string(),
+    requester: z.string(),
+  }),
+
+  GROUP_JOIN_APPROVED: z.object({
+    groupId: z.number(),
+    groupName: z.string(),
+  }),
+
+  GROUP_JOIN_DENIED: z.object({
+    groupId: z.number(),
+    groupName: z.string(),
   })
 } as const;
 
