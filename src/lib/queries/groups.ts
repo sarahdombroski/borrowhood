@@ -209,6 +209,17 @@ export async function removeMemberQuery(userId: string, removalId: string, group
   })
 }
 
+export async function editGroupQuery(userId: string, groupId: number, name: string, description?: string) {
+  await requireAdmin(userId, groupId);
+  return await prisma.group.update({ 
+    where: {
+      id: groupId
+    },
+    data: { 
+      name, description } 
+  });
+}
+
 function generateJoinCode() {
   const code = randomInt(10000000, 100000000)
   return code;

@@ -2,7 +2,7 @@
 
 import { ActionResult, toActionError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
-import { acceptJoinRequestQuery, canRemoveOwnerFromGroup, createGroupQuery, denyJoinRequestQuery, getApprovalsQuery, getGroupByIdQuery, getGroupMemberCountQuery, getGroupMemberQuery, getMyGroupsQuery, joinGroupByCode, leaveGroupQuery, removeMemberQuery } from "@/lib/queries/groups";
+import { acceptJoinRequestQuery, canRemoveOwnerFromGroup, createGroupQuery, denyJoinRequestQuery, editGroupQuery, getApprovalsQuery, getGroupByIdQuery, getGroupMemberCountQuery, getGroupMemberQuery, getMyGroupsQuery, joinGroupByCode, leaveGroupQuery, removeMemberQuery } from "@/lib/queries/groups";
 import { requireUser } from "@/lib/session";
 import { descriptionSchema, idSchema, joinCodeSchema, nameSchema } from "@/lib/validation/schemas";
 import { redirect } from "next/navigation";
@@ -99,4 +99,25 @@ export async function removeMember(groupId: number, removalId: string) {
   const id = idSchema.parse(groupId)
   const user = await requireUser();
   return await removeMemberQuery(user.id, removalId, id)
+}
+
+export async function editGroup(groupId: number, formData: FormData): Promise<ActionResult<{ id: number }>> {
+  try {
+    const user = await requireUser();
+    const parsedName = nameSchema.safeParse(formData.get("name"));
+    const parsedDesc = descriptionSchema.safeParse(formData.get("description"));
+
+    if (!parsedName.success) {
+      return toActionError(parsedName.error);
+    } else if (!parsedDesc.success) {
+      return toActionError(parsedDesc.error);
+    }
+    const group = await editGroupQuery(user.id, groupId, parsedName.data, parsedDesc.data);
+    return {
+      ok: true,
+      data: { id: group.id }
+    };
+  } catch (error) {
+    return toActionError(error);
+  }
 }

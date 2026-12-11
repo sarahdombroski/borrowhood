@@ -11,6 +11,8 @@ import { ItemFilterBar } from "../../reservations/components/ItemFilterBar";
 import ApproveRequestButton from "../components/ApproveRequestButton";
 import DenyRequestButton from "../components/DenyRequestButton";
 import RemoveMemberButton from "../components/RemoveMemberButton";
+import { Pencil } from "lucide-react";
+import EditGroupButton from "../components/EditGroupButton";
 
 export default async function GroupPage({ 
     params, 
@@ -43,7 +45,10 @@ export default async function GroupPage({
         <LeaveGroupButton groupId={group.id} groupName={group.name} isIcon={false} />
       </div>
       {membership.role == "ADMIN" &&
-        <p className="text-center">Join code: {group?.joinCode}</p>
+        <div className="flex justify-evenly">
+          <p className="text-center">Join code: {group?.joinCode}</p>
+          <EditGroupButton groupId={groupId} groupName={group.name} groupDescription={group.description} />
+        </div>
       }
       <div className="md:grid grid-cols-[1fr_1fr] items-center gap-4 py-2 m-2">
         <ul className="border rounded p-3 min-h-[50vh] mb-3 md:mb-0">
