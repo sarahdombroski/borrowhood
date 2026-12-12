@@ -36,7 +36,7 @@ export default function CreateItemButton({ photoUpload }: { photoUpload?: PhotoU
           setDialogOpen(true);
           dialogRef.current?.showModal();
         }}
-        className="rounded-lg border px-4 py-2">
+        className="rounded-full bg-[var(--primary-color)] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--secondary-color)] hover:shadow-md">
           Create Item
       </button>
 
@@ -47,35 +47,35 @@ export default function CreateItemButton({ photoUpload }: { photoUpload?: PhotoU
           setUploaderOpen(false);
           setPhotoIds([]);
         }}
-        className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
+        className="m-auto w-full max-w-lg rounded-3xl border border-[var(--primary-color)]/10 bg-[var(--background)] p-6 text-[var(--ink-color)] shadow-2xl backdrop:bg-[var(--ink-color)]/50"
       >
-        <h2 className="mb-4 text-xl font-semibold">Create an item:</h2>
+        <h2 className="mb-5 text-2xl font-bold">Create an item</h2>
         <form onSubmit={handleCreate} className="space-y-5">
           <input 
             name="name" 
             placeholder="Item name" 
             required 
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" 
+            className="w-full rounded-xl border border-[var(--primary-color)]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[var(--primary-color)] focus:ring-2 focus:ring-[var(--blue-color)]"
           />
           <input 
             name="description" 
             placeholder="Description" 
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" 
+            className="w-full rounded-xl border border-[var(--primary-color)]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[var(--primary-color)] focus:ring-2 focus:ring-[var(--blue-color)]"
           />
           <input 
             name="category" 
             placeholder="Category" 
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" 
+            className="w-full rounded-xl border border-[var(--primary-color)]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[var(--primary-color)] focus:ring-2 focus:ring-[var(--blue-color)]"
           />
           <input 
             name="conditionNotes" 
             placeholder="Borrowing Condition Notes" 
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" 
+            className="w-full rounded-xl border border-[var(--primary-color)]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[var(--primary-color)] focus:ring-2 focus:ring-[var(--blue-color)]"
           />
           <input 
             name="replacementValue" 
             placeholder="Replacement Value" 
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" 
+            className="w-full rounded-xl border border-[var(--primary-color)]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[var(--primary-color)] focus:ring-2 focus:ring-[var(--blue-color)]"
           />
 
           {dialogOpen && photoUpload && (
@@ -86,12 +86,12 @@ export default function CreateItemButton({ photoUpload }: { photoUpload?: PhotoU
                 onOpenChange={setUploaderOpen}
                 onUploaded={(id) => setPhotoIds((prev) => prev.includes(id) ? prev : [...prev, id])}
               />
-              <p role="status" className="text-sm text-gray-600">
+              <p role="status" className="mt-2 text-sm text-[var(--foreground)]">
                 {photoIds.length} of {MAX_ITEM_PHOTOS} photos uploaded
               </p>
             </div>
           )}
-          {!photoUpload && <p className="text-sm text-gray-600">Photo uploads are unavailable.</p>}
+          {!photoUpload && <p className="text-sm text-[var(--foreground)]">Photo uploads are unavailable.</p>}
 
           {photoIds.map((id) => (
             <input key={id} type="hidden" name="photoPublicIds" value={id} />
@@ -101,11 +101,11 @@ export default function CreateItemButton({ photoUpload }: { photoUpload?: PhotoU
             <button 
               type="button" 
               onClick={() => dialogRef.current?.close()}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100 transition"
+              className="rounded-full border border-[var(--primary-color)]/20 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition hover:bg-white"
               >Cancel</button>
             <button 
               type="submit"
-              className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
+              className="rounded-full bg-[var(--primary-color)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--secondary-color)]"
             disabled={isPending || uploaderOpen}
             >{isPending ? "Creating..." : "Create Item"}</button>
           </div>

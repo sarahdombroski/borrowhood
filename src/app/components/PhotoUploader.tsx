@@ -51,7 +51,7 @@ export default function PhotoUploader({ config, disabled, onUploaded, onOpenChan
         }}
       >
         {({ open, isLoading }) => (
-          <button type="button" disabled={disabled || isLoading} onClick={() => open()} className="rounded-lg border px-3 py-2 disabled:opacity-50">
+          <button type="button" disabled={disabled || isLoading} onClick={() => open()} className="rounded-full border border-[var(--primary-color)]/25 px-4 py-2 text-sm font-bold text-[var(--primary-color)] transition hover:bg-[var(--primary-color)]/10 disabled:cursor-not-allowed disabled:opacity-50">
             {buttonLabel}
           </button>
         )}

@@ -7,7 +7,7 @@ export default function ItemPhotoGallery({ name, photoIds }: { name: string; pho
   if (!cloudName || photoIds.length === 0) return null;
 
   return (
-    <ul className="m-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {photoIds.map((photoId, index) => (
         <li key={photoId}>
           <CldImage
@@ -17,7 +17,7 @@ export default function ItemPhotoGallery({ name, photoIds }: { name: string; pho
             width={480}
             height={360}
             sizes="(max-width: 640px) 50vw, 33vw"
-            className="aspect-[4/3] w-full rounded-lg object-cover"
+            className="aspect-[4/3] w-full rounded-2xl object-cover shadow-sm"
           />
         </li>
       ))}

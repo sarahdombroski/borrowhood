@@ -62,7 +62,7 @@ export function ReservePicker({ itemId, booked, isOwner }: { itemId: number; boo
   }
 
   return (
-    <div>
+    <div className="flex flex-col items-center gap-4">
       <DayPicker 
         mode="range"
         selected={range}
@@ -73,10 +73,10 @@ export function ReservePicker({ itemId, booked, isOwner }: { itemId: number; boo
         modifiersClassNames={{ booked: "line-through opacity-50" }}
       />
       {range?.from && range?.to && (
-        <p>{range.from.toLocaleDateString()} to {range.to.toLocaleDateString()}</p>
+        <p className="rounded-full bg-[var(--blue-color)]/25 px-4 py-2 text-sm font-semibold text-[var(--ink-color)]">{range.from.toLocaleDateString()} to {range.to.toLocaleDateString()}</p>
       )}
-      {error && <p role="alert">{error}</p>}
-      <button onClick={submit} disabled={!online || isPending || !range?.from || !range?.to}>
+      {error && <p role="alert" className="rounded-xl bg-[var(--primary-color)]/10 px-4 py-2 text-center text-sm font-semibold text-[var(--primary-color)]">{error}</p>}
+      <button className="rounded-full bg-[var(--primary-color)] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--secondary-color)] disabled:cursor-not-allowed disabled:opacity-50" onClick={submit} disabled={!online || isPending || !range?.from || !range?.to}>
         {!online ? "You're offline"
           : isPending
             ? "Reserving..."

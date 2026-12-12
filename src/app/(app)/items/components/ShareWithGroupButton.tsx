@@ -42,19 +42,19 @@ export default function ShareWithGroupButton({
       <button 
         type="button" 
         onClick={() => dialogRef.current?.showModal()}
-        className="rounded-lg border px-4 py-2"
+        className="rounded-full bg-[var(--primary-color)] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--secondary-color)]"
       >Share to Group</button>
 
       <dialog 
         ref={dialogRef}
-        className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
+        className="m-auto w-full max-w-md rounded-3xl border border-[var(--primary-color)]/10 bg-[var(--background)] p-6 text-[var(--ink-color)] shadow-2xl backdrop:bg-[var(--ink-color)]/50"
       >
-        <h2 className="mb-4 text-xl font-semibold">Share {itemName} with the following groups:</h2>
+        <h2 className="mb-5 text-2xl font-bold">Share {itemName}</h2><p className="mb-5 text-sm text-[var(--foreground)]">Choose which groups can see this item.</p>
         <form onSubmit={handleSubmit} className="space-y-5">
           <ul className="flex flex-col gap-2">
           {groups.map((g) => (
-            <li key={g.id} className="block">
-              <label className="flex items-center gap-2">
+            <li key={g.id} className="block rounded-xl bg-white px-3 py-2">
+              <label className="flex items-center gap-3 font-semibold text-[var(--ink-color)]">
                 <input
                   type="checkbox"
                   name="groupIds"
@@ -71,11 +71,11 @@ export default function ShareWithGroupButton({
             <button 
               type="button" 
               onClick={() => dialogRef.current?.close()}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100 transition"
+              className="rounded-full border border-[var(--primary-color)]/20 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition hover:bg-white"
             >Cancel</button>
             <button 
               type="submit"
-              className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
+              className="rounded-full bg-[var(--primary-color)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--secondary-color)]"
             >
               {isPending ? "Sharing..." : "Share with Group(s)"}
             </button>

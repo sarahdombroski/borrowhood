@@ -9,7 +9,7 @@ const db = () =>
 
 export async function saveSchedule(userId: string, data: unknown) {
   await (await db()).put("schedule", { data, savedAt: Date.now() }, userId);
-}
+} // this is erroring...
 
 export async function loadSchedule(userId: string) {
   return (await db()).get("schedule", userId) as
