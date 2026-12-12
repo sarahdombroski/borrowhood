@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { savePushSubscription } from "../actions";
 import toast from "react-hot-toast";
+import { Bell } from "lucide-react";
 
 function urlBase64ToUint8Array(base64: string) {
   const padding = "=".repeat((4 - (base64.length % 4)) % 4);
@@ -64,12 +65,19 @@ export function EnableNotifications() {
     return <p>Notifications are blocked. Turn them on in your device&apos;s settings for this app.</p>;
   if (state === "on") return <p>Notifications are on for this device.</p>;
   return (
-    <button
-      type="button"
-      onClick={enable}
-      className="rounded-lg border px-4 py-2 transition hover:bg-gray-100"
-    >
-      Enable notifications
-    </button>
+      <div className="mt-5 flex items-center justify-between rounded-2xl border border-[var(--primary-color)]/10 bg-white/70 px-4 py-3 text-sm text-[var(--foreground)] shadow-sm sm:px-5">
+        <div className="flex items-center gap-3">
+          <Bell size={18} className="text-[var(--primary-color)]" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={enable}
+          >
+            Enable notifications
+          </button>
+        </div>
+        <span className="text-xs text-[var(--foreground)]/70 sm:block">
+          Stay in the loop on activity
+        </span>
+      </div>
   );
 }

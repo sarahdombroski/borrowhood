@@ -30,33 +30,33 @@ export default function CreateGroupButton() {
       <button 
         type="button" 
         onClick={() => dialogRef.current?.showModal()}
-        className="rounded-lg border px-4 py-2"
+        className="rounded-full bg-[var(--primary-color)] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--secondary-color)] hover:shadow-md"
       >Create Group</button>
 
       <dialog 
         ref={dialogRef}
-        className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
+        className="m-auto w-full max-w-md rounded-3xl border border-[var(--primary-color)]/10 bg-[var(--background)] p-6 text-[var(--ink-color)] shadow-2xl backdrop:bg-[var(--ink-color)]/50"
       >
-        <h2 className="mb-4 text-xl font-semibold">Create a group:</h2>
+        <h2 className="mb-5 text-2xl font-bold">Create a group</h2>
         <form onSubmit={handleSubmit} className="space-y-5">
           <input 
             name="name" 
             placeholder="Group name" 
             required 
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+            className="w-full rounded-xl border border-[var(--primary-color)]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[var(--primary-color)] focus:ring-2 focus:ring-[var(--blue-color)]" />
           <input 
             name="description" 
             placeholder="Description" 
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+            className="w-full rounded-xl border border-[var(--primary-color)]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[var(--primary-color)] focus:ring-2 focus:ring-[var(--blue-color)]" />
           <div className="flex justify-end gap-3">
             <button 
               type="button" 
               onClick={() => dialogRef.current?.close()}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100 transition"
+              className="rounded-full border border-[var(--primary-color)]/20 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition hover:bg-white"
             >Cancel</button>
             <button 
               type="submit"
-              className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
+              className="rounded-full bg-[var(--primary-color)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--secondary-color)]"
             >
               {isPending ? "Creating..." : "Create Group"}
             </button>

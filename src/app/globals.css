@@ -3,6 +3,7 @@
 :root {
   --background: #efe8f4;
   --foreground: #746D75;
+  --ink-color: #342d35;
   --primary-color: #8C4843;
   --secondary-color: #9E643C;
   --blue-color: #8ACDEA;
@@ -21,16 +22,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-h1 {
-  font-size: xx-large;
-  font-weight: bolder;
-}
-
-h2 {
-  font-size: x-large;
-  font-weight: bold;
-}
-
 input {
   border: solid black 2px;
   border-radius: 10px;
@@ -39,4 +30,9 @@ input {
 
 button {
   cursor: pointer;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--blue-color) 50%, white);
+  color: var(--ink-color);
 }

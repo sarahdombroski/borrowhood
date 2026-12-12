@@ -22,23 +22,23 @@ export default function LeaveGroupButton({ groupId, groupName, isIcon }: { group
 
   return (
     <>
-      <button onClick={() => dialogRef.current?.showModal()}>{isIcon ? <X size={20} strokeWidth={3} /> : "Leave Group"}</button>
+      <button className={isIcon ? "rounded-xl p-2 text-[var(--primary-color)] transition hover:bg-[var(--primary-color)]/10" : "rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20"} onClick={() => dialogRef.current?.showModal()}>{isIcon ? <X size={20} strokeWidth={3} /> : "Leave Group"}</button>
 
       <dialog 
         ref={dialogRef}
-        className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
+        className="m-auto w-full max-w-md rounded-3xl border border-[var(--primary-color)]/10 bg-[var(--background)] p-6 text-[var(--ink-color)] shadow-2xl backdrop:bg-[var(--ink-color)]/50"
       >
-        <p>Leave {groupName}? You&apos;ll need a new invite to rejoin.</p>
+        <p className="mb-6 text-lg font-semibold">Leave {groupName}? <span className="text-sm font-normal text-[var(--foreground)]">You&apos;ll need a new invite to rejoin.</span></p>
         <div className="flex justify-end gap-3">
           <button 
             onClick={() => dialogRef.current?.close()} 
             disabled={isPending}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100 transition"
+            className="rounded-full border border-[var(--primary-color)]/20 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition hover:bg-white"
           >Cancel</button>
           <button 
             onClick={confirmLeave} 
             disabled={isPending}
-            className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
+            className="rounded-full bg-[var(--primary-color)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--secondary-color)]"
           >{isPending ? "Leaving..." : "Yes, leave"}</button>
         </div>
       </dialog>
