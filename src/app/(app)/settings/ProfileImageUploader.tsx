@@ -24,7 +24,7 @@ export default function ProfileImageUploader({ photoUpload }: { photoUpload?: Ph
   }
 
   if (!photoUpload) {
-    return <p className="text-sm text-gray-600">Photo uploads are unavailable.</p>;
+    return <p className="text-sm text-[var(--foreground)]">Photo uploads are unavailable.</p>;
   }
 
   return (
