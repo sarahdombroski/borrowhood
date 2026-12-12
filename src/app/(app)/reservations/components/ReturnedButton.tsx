@@ -25,26 +25,26 @@ export default function ReturnedButton({ reservation, borrowerName, itemName }: 
     <>
       <button 
         onClick={() => dialogRef.current?.showModal()}
-        className="rounded-lg border px-4 py-2"
+        className="rounded-full bg-[var(--primary-color)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--secondary-color)]"
       >I have the item</button>
 
       <dialog 
         ref={dialogRef}
-        className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/50"
+        className="m-auto w-full max-w-md rounded-3xl border border-[var(--primary-color)]/10 bg-[var(--background)] p-6 text-[var(--ink-color)] shadow-2xl backdrop:bg-[var(--ink-color)]/50"
       >
-        <p>Has {borrowerName} returned {itemName}?</p>
-        <p className="text-xs mb-2">This will update their reservation to RETURNED status, which helps track the item so you and {borrowerName} can know who is in possession of it.</p>
+        <p className="mb-3 text-lg font-semibold">Has {borrowerName} returned {itemName}?</p>
+        <p className="mb-6 text-sm text-[var(--foreground)]">This will update their reservation to RETURNED status, which helps track the item so you and {borrowerName} can know who is in possession of it.</p>
         
         <div className="flex justify-end gap-3">
           <button 
             onClick={() => dialogRef.current?.close()} 
             disabled={isPending}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100 transition"
+            className="rounded-full border border-[var(--primary-color)]/20 px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition hover:bg-white"
           >Back</button>
           <button 
             onClick={confirmPickedUp} 
             disabled={isPending}
-            className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 transition"
+            className="rounded-full bg-[var(--primary-color)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--secondary-color)]"
           >{isPending ? "Confirming..." : "Yes, confirm"}</button>
         </div>
       </dialog>
