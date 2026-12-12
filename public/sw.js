@@ -1,5 +1,13 @@
-const CACHE = "bh-shell-v4";
+const CACHE = "bh-shell-v5";
 const PRECACHE = ["offline.html", "/192bhicon.png", "/512bhicon.png"];
+const hostname = self.location.hostname;
+const DEV_HOST =
+  hostname === "localhost" ||
+  hostname === "127.0.0.1" ||
+  hostname === "::1" ||
+  hostname.startsWith("10.") ||
+  hostname.startsWith("192.168.") ||
+  /^172\.(1[6-9]|2\d|3[0-1])\./.test(hostname);
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
@@ -16,6 +24,10 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
+  // Never cache Next development output. Its URLs can stay the same while
+  // the server-rendered HTML changes, which causes hydration mismatches.
+  if (DEV_HOST) return;
+
   const req = e.request;
   if (req.method !== "GET") return;
 
