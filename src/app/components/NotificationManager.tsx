@@ -19,6 +19,7 @@ export function EnableNotifications() {
       const standalone =
         window.matchMedia("(display-mode: standalone)").matches ||
         (navigator as Navigator & { standalone?: boolean }).standalone === true;
+      if (!standalone) return;
       const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 
       // On iOS, PushManager only exists in the installed home screen app
@@ -62,5 +63,13 @@ export function EnableNotifications() {
   if (state === "denied")
     return <p>Notifications are blocked. Turn them on in your device&apos;s settings for this app.</p>;
   if (state === "on") return <p>Notifications are on for this device.</p>;
-  return <button onClick={enable}>Enable notifications</button>;
+  return (
+    <button
+      type="button"
+      onClick={enable}
+      className="rounded-lg border px-4 py-2 transition hover:bg-gray-100"
+    >
+      Enable notifications
+    </button>
+  );
 }

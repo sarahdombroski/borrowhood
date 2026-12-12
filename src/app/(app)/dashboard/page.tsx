@@ -34,7 +34,9 @@ export default async function Dashboard() {
 
   return (
     <main>
-      <EnableNotifications />
+      <div className="text-center">
+        <EnableNotifications />
+      </div>
       <h1 className="text-center">Welcome {user.name}!</h1>
 
       <div className="lg:grid grid-cols-3 gap-6">
