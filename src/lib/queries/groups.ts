@@ -67,7 +67,7 @@ export async function canRemoveOwnerFromGroup(groupId: number) {
   }
 }
 
-export async function createGroupQuery(userId: string, name: string, description?: string) {
+export async function createGroupQuery(userId: string, name: string, description?: string | null) {
   return await prisma.$transaction(async (tx) => {
     const g = await tx.group.create({ data: { name, description, joinCode: generateJoinCode() } });
     await tx.membership.create({ data: { role: "ADMIN", groupId: g.id, userId } });
@@ -209,7 +209,7 @@ export async function removeMemberQuery(userId: string, removalId: string, group
   })
 }
 
-export async function editGroupQuery(userId: string, groupId: number, name: string, description?: string) {
+export async function editGroupQuery(userId: string, groupId: number, name: string, description?: string | null) {
   await requireAdmin(userId, groupId);
   return await prisma.group.update({ 
     where: {
