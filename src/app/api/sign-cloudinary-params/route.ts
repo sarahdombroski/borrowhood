@@ -1,6 +1,6 @@
 import { v2 as cloudinary } from "cloudinary";
 import { z } from "zod";
-import { itemPhotoFolder } from "@/lib/item-photos";
+import { itemPhotoFolder, userPhotoFolder } from "@/lib/item-photos";
 import { getCurrentUser } from "@/lib/session";
 
 const signingRequest = z.object({
@@ -24,8 +24,8 @@ export async function POST(request: Request) {
   }
 
   const { paramsToSign } = parsed.data;
-  const folder = itemPhotoFolder(user.id);
-  if (paramsToSign.folder !== folder || Math.abs(Date.now() / 1000 - Number(paramsToSign.timestamp)) > 300) {
+  const allowedFolders = [itemPhotoFolder(user.id), userPhotoFolder(user.id)];
+  if (!allowedFolders.includes(paramsToSign.folder) || Math.abs(Date.now() / 1000 - Number(paramsToSign.timestamp)) > 300) {
     return Response.json({ error: "Invalid upload folder or timestamp" }, { status: 400 });
   }
 
@@ -33,6 +33,6 @@ export async function POST(request: Request) {
   if (!secret) {
     return Response.json({ error: "Photo uploads are unavailable" }, { status: 503 });
   }
-  const signature = cloudinary.utils.api_sign_request({ ...paramsToSign, folder }, secret);
+  const signature = cloudinary.utils.api_sign_request({ ...paramsToSign, folder: paramsToSign.folder }, secret);
   return Response.json({ signature });
 }

@@ -6,11 +6,13 @@ import { MAX_ITEM_PHOTOS } from "@/lib/item-photos";
 
 export type PhotoUploadConfig = { cloudName: string; apiKey: string; folder: string };
 
-export default function PhotoUploader({ config, disabled, onUploaded, onOpenChange }: {
+export default function PhotoUploader({ config, disabled, onUploaded, onOpenChange, maxFiles = MAX_ITEM_PHOTOS, buttonLabel = "Add photos" }: {
   config: PhotoUploadConfig;
   disabled: boolean;
   onUploaded: (publicId: string) => void;
   onOpenChange: (open: boolean) => void;
+  maxFiles?: number;
+  buttonLabel?: string;
 }) {
   const containerId = `item-photos-${useId().replace(/[^\w-]/g, "")}`;
   const uploadedIds = useRef(new Set<string>());
@@ -20,7 +22,7 @@ export default function PhotoUploader({ config, disabled, onUploaded, onOpenChan
         config={{ cloud: { cloudName: config.cloudName, apiKey: config.apiKey } }}
         signatureEndpoint="/api/sign-cloudinary-params"
         options={{
-          maxFiles: MAX_ITEM_PHOTOS,
+          maxFiles,
           sources: ["local", "camera"],
           resourceType: "image",
           clientAllowedFormats: ["jpg", "jpeg", "png", "webp", "heic"],
@@ -29,8 +31,8 @@ export default function PhotoUploader({ config, disabled, onUploaded, onOpenChan
           inlineContainer: `#${containerId}`,
           showUploadMoreButton: false,
           preBatch: (done: (options?: { cancel: boolean }) => void, { files }: { files: unknown[] }) => {
-            if (uploadedIds.current.size + files.length > MAX_ITEM_PHOTOS) {
-              toast.error(`You can add up to ${MAX_ITEM_PHOTOS} photos.`);
+            if (uploadedIds.current.size + files.length > maxFiles) {
+              toast.error(`You can add up to ${maxFiles} ${maxFiles === 1 ? "image" : "photos"}.`);
               done({ cancel: true });
               return;
             }
@@ -50,7 +52,7 @@ export default function PhotoUploader({ config, disabled, onUploaded, onOpenChan
       >
         {({ open, isLoading }) => (
           <button type="button" disabled={disabled || isLoading} onClick={() => open()} className="rounded-lg border px-3 py-2 disabled:opacity-50">
-            Add photos
+            {buttonLabel}
           </button>
         )}
       </CldUploadWidget>
